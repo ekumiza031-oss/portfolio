@@ -1,0 +1,20 @@
+---
+interface Props { tags: string[]; size?: "m" | "l" }
+const { tags, size = "m" } = Astro.props;
+---
+<ul class:list={["tags", size]}>
+  {tags.map((tag) => <li class={size === "m" ? "t-tag" : "t-tag-l"}>{tag}</li>)}
+</ul>
+
+<style>
+  .tags {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    margin: 0; list-style: none;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm);
+  }
+  .m { padding: 5px 9px; }
+  .l { padding: 4px 8px; }
+  li { display: inline-flex; align-items: center; gap: 10px; color: var(--color-text-secondary); white-space: nowrap; }
+  li + li::before { content: ""; width: 1px; height: 11px; background: var(--color-border-divider); }
+</style>

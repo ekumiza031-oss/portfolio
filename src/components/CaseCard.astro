@@ -1,0 +1,80 @@
+---
+import TagGroup from "./TagGroup.astro";
+import Button from "./Button.astro";
+import { t } from "../lib/typo";
+import type { CaseItem } from "../data/cases";
+interface Props { item: CaseItem }
+const { item } = Astro.props;
+---
+<article class="case" id={item.slug}>
+  <div class="top bleed-b">
+    <div class="info">
+      <div class="content">
+        <TagGroup tags={item.tags} />
+        <h2 class="t-case-title title">{item.title.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h2>
+        <div class="description t-body">
+          {item.description.map((p) => <p>{t(p)}</p>)}
+        </div>
+      </div>
+      {item.href
+        ? <Button href={item.href} label="Смотреть кейс" />
+        : <Button label="Кейс в разработке" disabled />}
+    </div>
+    <div class="preview">
+      <img src={item.preview} width="872" height="557" alt={`Экраны продукта ${item.title.join(" ")}`} loading="lazy" />
+    </div>
+    <div class="gutter" aria-hidden="true"></div>
+  </div>
+  <div class="metrics bleed-b">
+    <p class="task t-body">{t(item.task)}</p>
+    <ul class="values">
+      {item.metrics.map((m) => (
+        <li class="metric">
+          <span class="t-metric">{m.value}</span>
+          <span class="t-body-compact">{t(m.caption[0])}<br />{t(m.caption[1])}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="gutter" aria-hidden="true"></div>
+  </div>
+</article>
+
+<style>
+  .top, .metrics {
+    display: grid;
+    grid-template-columns: var(--col-info) var(--col-main) var(--col-gutter);
+  }
+  .info {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+    padding: 39px var(--space-24) 40px var(--space-60);
+    border-right: 1px solid var(--color-border-default);
+  }
+  .content { display: flex; flex-direction: column; gap: var(--space-20); }
+  .description { padding-top: var(--space-12); color: var(--color-text-secondary); }
+  .description p + p { margin-top: 24px; }
+  .preview { overflow: hidden; }
+  .preview img { width: 100%; height: 100%; aspect-ratio: 872 / 557; object-fit: cover; }
+  .gutter { border-left: 1px solid var(--color-border-default); }
+
+  .metrics { min-height: 128px; }
+  .task {
+    display: flex; align-items: center;
+    padding: 16px var(--space-40) 16px var(--space-60);
+    border-right: 1px solid var(--color-border-default);
+  }
+  .values {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0; padding: 0 var(--space-40); list-style: none;
+  }
+  .metric { display: flex; align-items: center; gap: var(--space-12); white-space: nowrap; }
+
+  @media (max-width: 1100px) {
+    .top, .metrics { grid-template-columns: 1fr; }
+    .gutter { display: none; }
+    .info { border-right: 0; padding: 32px 24px; }
+    .preview { order: -1; }
+    .task { border-right: 0; padding: 24px 24px 0; }
+    .values { flex-wrap: wrap; gap: 24px; padding: 24px; justify-content: flex-start; }
+    .t-case-title { font-size: 56px; line-height: 48px; }
+  }
+</style>

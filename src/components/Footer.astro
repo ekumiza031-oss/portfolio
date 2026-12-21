@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import { links } from "../data/site";
+interface Props { bordered?: boolean }
+const { bordered = false } = Astro.props;
+---
+<footer class:list={["footer", { "bleed-t": bordered }]}>
+  <p class="t-caption copy">Мира Мальцева © 2026</p>
+  <div class="links">
+    <a class="t-nav link" href={links.telegram} target="_blank" rel="noopener">Telegram</a>
+    <a class="t-nav link" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a class="t-nav link" href={links.cv} download>CV <Icon name="arrow-down" /></a>
+    <span class="divider" aria-hidden="true"></span>
+    <a class="t-nav link up" href="#top">Наверх <Icon name="arrow-up" /></a>
+  </div>
+</footer>
+
+<style>
+  .footer { display: flex; align-items: center; justify-content: space-between; height: 100px; padding: 0 var(--space-60); }
+  .copy { color: var(--color-text-muted); }
+  .links { display: flex; align-items: center; gap: 27px; }
+  .link { display: inline-flex; align-items: center; gap: var(--space-8); color: var(--color-text-muted); transition: color .15s; }
+  .link:hover, .up { color: var(--color-text-primary); }
+  .divider { width: 1px; height: 14px; background: var(--color-border-divider-strong); }
+  @media (max-width: 1100px) {
+    .footer { flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; height: auto; padding: 32px 24px; }
+    .links { flex-wrap: wrap; gap: 20px; }
+  }
+</style>

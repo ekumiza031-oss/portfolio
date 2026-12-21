@@ -1,0 +1,136 @@
+---
+// Слайды карусели «Концепты & шоты» (фреймы 872×554 в Figma, экспорт 2×).
+// Третий слайд — копия первого, пока нет нового.
+const slides = [
+  { src: "/img/shot-1.jpg", alt: "Концепт новостного приложения NICENEWS: экран статьи" },
+  { src: "/img/shot-2.jpg", alt: "Концепт NICENEWS: подборка источников, лента и экран статьи" },
+  { src: "/img/shot-1.jpg", alt: "Концепт новостного приложения NICENEWS: экран статьи" },
+];
+---
+<section class="concepts bleed-b" aria-labelledby="concepts-title" aria-roledescription="карусель">
+  <div class="info">
+    <h2 class="title" id="concepts-title">
+      <img class="amp" src="/icons/ampersand.svg" width="73" height="92" alt="" />
+      <span class="t-case-title w1">Концепты</span>
+      <span class="t-case-title w2">Шоты</span>
+    </h2>
+    <div class="dots" role="tablist" aria-label="Слайды">
+      {slides.map((_, i) => (
+        <button class="dot" type="button" role="tab" aria-label={`Слайд ${i + 1}`} aria-selected={i === 0 ? "true" : "false"} data-index={i}></button>
+      ))}
+    </div>
+  </div>
+  <div class="gallery" tabindex="0" aria-label="Шоты, листайте стрелками">
+    {slides.map((s, i) => (
+      <div class="slide" role="tabpanel" aria-label={`${i + 1} из ${slides.length}`}>
+        <img src={s.src} width="872" height="554" alt={s.alt} loading="lazy" draggable="false" />
+      </div>
+    ))}
+  </div>
+  <div class="gutter" aria-hidden="true"></div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".concepts").forEach((root) => {
+    const gallery = root.querySelector<HTMLElement>(".gallery")!;
+    const dots = [...root.querySelectorAll<HTMLButtonElement>(".dot")];
+
+    const setActive = (i: number) =>
+      dots.forEach((d, j) => d.setAttribute("aria-selected", String(i === j)));
+
+    const goTo = (i: number) =>
+      gallery.scrollTo({ left: i * gallery.clientWidth, behavior: "smooth" });
+
+    dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
+
+    let raf = 0;
+    gallery.addEventListener("scroll", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() =>
+        setActive(Math.round(gallery.scrollLeft / gallery.clientWidth))
+      );
+    });
+
+    gallery.addEventListener("keydown", (e) => {
+      const cur = Math.round(gallery.scrollLeft / gallery.clientWidth);
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(Math.min(cur + 1, dots.length - 1)); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(Math.max(cur - 1, 0)); }
+    });
+
+    // Перетаскивание мышью
+    let startX = 0, startLeft = 0, dragging = false;
+    gallery.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      dragging = true; startX = e.clientX; startLeft = gallery.scrollLeft;
+      gallery.classList.add("dragging");
+      gallery.setPointerCapture(e.pointerId);
+    });
+    gallery.addEventListener("pointermove", (e) => {
+      if (dragging) gallery.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      gallery.classList.remove("dragging");
+      goTo(Math.round(gallery.scrollLeft / gallery.clientWidth));
+    };
+    gallery.addEventListener("pointerup", end);
+    gallery.addEventListener("pointercancel", end);
+  });
+</script>
+
+<style>
+  .concepts {
+    display: grid;
+    grid-template-columns: var(--col-info) var(--col-main) var(--col-gutter);
+    height: 555px;
+  }
+  .info {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 131px 0 87px var(--space-60);
+    border-right: 1px solid var(--color-border-default);
+  }
+  .title { display: grid; width: max-content; }
+  .title > * { grid-area: 1 / 1; }
+  .amp { margin-top: 28px; }
+  .w1 { margin-left: 36px; }
+  .w2 { margin: 64px 0 0 79px; }
+
+  /* Точки: шаг 34 px, как в макете (Pagination) */
+  .dots { display: flex; gap: 14px; margin-left: 23px; }
+  .dot {
+    position: relative; width: 20px; height: 20px; padding: 0;
+    border: 0; background: none; cursor: pointer;
+  }
+  .dot::before {
+    content: ""; position: absolute; inset: 0; margin: auto;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--color-bg-placeholder);
+    transition: width .2s, height .2s, background .2s, box-shadow .2s;
+  }
+  .dot:hover::before { background: var(--color-text-primary); }
+  .dot[aria-selected="true"]::before {
+    width: 12px; height: 12px;
+    background: var(--color-status-success);
+    box-shadow: 0 0 0 4px var(--color-status-success-ring);
+  }
+
+  .gallery {
+    display: flex; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    cursor: grab; outline-offset: -2px;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; overflow: hidden; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; user-select: none; }
+  .gutter { border-left: 1px solid var(--color-border-default); }
+
+  @media (prefers-reduced-motion: reduce) { .gallery { scroll-behavior: auto; } }
+  @media (max-width: 1100px) {
+    .concepts { grid-template-columns: 1fr; height: auto; }
+    .info { padding: 48px 24px; border-right: 0; gap: 32px; }
+    .slide { aspect-ratio: 872 / 555; }
+    .gutter { display: none; }
+  }
+</style>

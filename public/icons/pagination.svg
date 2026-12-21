@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="108" height="20" viewBox="0 0 108 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pagination">
+<circle id="Dot 1" cx="4" cy="10" r="4" fill="#D9D9D9"/>
+<g id="Dot 2">
+<circle cx="38" cy="10" r="6" fill="#36B436"/>
+<circle cx="38" cy="10" r="8" stroke-width="4" stroke="#36B436" stroke-opacity="0.3"/>
+</g>
+<circle id="Dot 3" cx="72" cy="10" r="4" fill="#D9D9D9"/>
+<circle id="Dot 4" cx="104" cy="10" r="4" fill="#D9D9D9"/>
+</g>
+</svg>

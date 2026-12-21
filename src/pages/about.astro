@@ -1,0 +1,133 @@
+---
+import Base from "../layouts/Base.astro";
+import TagGroup from "../components/TagGroup.astro";
+import { t } from "../lib/typo";
+
+const bio = [
+  "Привет, я продуктовый дизайнер с 4-летним опытом работы в B2B-продуктах на SaaS.",
+  "Проектирую понятные и функциональные интерфейсы для сложных B2B-продуктов, превращая многоэтапные бизнес-процессы в логичные пользовательские сценарии. Соединяю исследовательский подход, системное UX-мышление и развитие дизайн-систем, чтобы создавать масштабируемые решения, которые улучшают пользовательский опыт и ускоряют работу продуктовых команд.",
+  "Умею взаимодействовать с кросс-функциональными командами и аргументировать дизайн-решения. Мне важно получать обратную связь не только от коллег, но и от пользователей продукта.",
+  "Обладаю опытом запуска MVP, быстро погружаюсь в новые предметные области, структурирую разрозненные требования и нахожу эффективные решения, балансируя между потребностями пользователей, бизнес-целями и техническими ограничениями.",
+  "Использую Claude для анализа проектов, исследований и проработки продуктовой документации с решениями, опирающимися на данные. Также использую для работы с дизайн-системой и сбора экранов. Также использую ChatGPT и NotebookLM.",
+];
+
+// В заголовках: [текст, акцент?]
+const principles: { title: [string, boolean][]; body: string }[] = [
+  {
+    title: [["Исхожу из ", false], ["жизненного цикла", true], [" продукта, а не отдельных экранов", false]],
+    body: "Учитываю весь путь пользователя: как он знакомится с продуктом, использует его, возвращается к нему и осваивает новые возможности. Создаю взаимосвязанные системы, которым легко доверять и пользоваться.",
+  },
+  {
+    title: [["Сначала", true], [" выстраивается ", false], ["система", true], [" — потом экраны", false]],
+    body: "Я начинаю с проектирования структуры продукта и только потом перехожу к отдельным экранам. Такой подход помогает создать целостный, масштабируемый и удобный пользовательский опыт.",
+  },
+  {
+    title: [["Управляю ", false], ["информационной сложностью", true], [" через дизайн", false]],
+    body: "Не упрощаю интерфейс за счёт удаления важной информации. Вместо этого грамотно организую сложные данные, чтобы пользователи могли быстро ориентироваться, понимать информацию и уверенно выполнять действия.",
+  },
+];
+
+const experience = [
+  { company: "Цифра", role: "Middle+", period: "2022–2025", logo: "/img/logo-zyfra.png" },
+  { company: "Cetera Labs", role: "UI/UX designer", period: "2016–2022", logo: "/img/logo-cetera.png" },
+  { company: "Brander", role: "UI/UX designer", period: "2015–2016", logo: "/img/logo-brander.png" },
+];
+
+const story = [
+  ["Последние 4 года занимаюсь продуктовым дизайном и люблю разбираться в сложных вещах. Начинала свой путь с фриланса в графике и веб-дизайне в далёком 2012-м году (привет тем, кто помнит макеты в Photoshop). С 2022-го года перешла в продуктовый дизайн."],
+  ["Первый проект на этой должности был связан с бурением нефтяных скважин. Тут я и поняла, что создавать понятный и прозрачный диалог между машиной-предприятием и человеком — моя страсть! Ищу продуктовую команду, которая делает сложные B2B- и B2E-продукты."],
+  ["Помимо дизайна увлекаюсь Японией, их едой и культурой. Учу японский, хочу стать полиглотом. Следующим буду учить корейский.", "Люблю играть на гитаре и варгане. Ещё мне нравятся манхвы и дорамы. Фанат кринжовых свитеров. Летний отпуск провожу в горах Карелии."],
+];
+---
+<Base title="Обо мне — Мира Мальцева" active="about">
+  <section class="hero bleed-b">
+    <img class="photo" src="/img/photo-mira.jpg" width="383" height="431" alt="Мира Мальцева" />
+    <div class="intro">
+      <TagGroup tags={["4\u00A0года", "B2B", "B2E", "SaaS", "Web", "AI"]} size="l" />
+      <div class="bio t-body-compact">
+        {bio.map((p) => <p>{t(p)}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <div class="content">
+    <div class="column">
+      <section class="principles" aria-label="Принципы работы">
+        {principles.map((p) => (
+          <div class="principle">
+            <h3 class="t-h3">{p.title.map(([text, accent]) => accent ? <span class="accent">{text}</span> : text)}</h3>
+            <p class="t-body body">{t(p.body)}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="experience" aria-labelledby="exp-title">
+        <h2 class="t-case-title exp-title" id="exp-title">Опыт работы</h2>
+        <ul class="list">
+          {experience.map((e) => (
+            <li class="item">
+              <img class="logo" src={e.logo} width="52" height="52" alt="" />
+              <div class="who">
+                <span class="t-company">{e.company}</span>
+                <span class="t-caption">{e.role}</span>
+              </div>
+              <div class="timeline">
+                <span class="line" aria-hidden="true"></span>
+                <span class="t-caption">{e.period}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <img class="team" src="/img/photo-team.jpg" width="1318" height="533" alt="Мира с командой" loading="lazy" />
+
+      <section class="story t-body">
+        {story.map((col) => <div>{col.map((p) => <p>{t(p)}</p>)}</div>)}
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    display: flex; gap: 53px; align-items: flex-start;
+    padding: 55px 86px 34px 85px;
+  }
+  .photo { width: 383px; height: 431px; object-fit: cover; flex-shrink: 0; }
+  .intro { display: flex; flex-direction: column; gap: 36px; min-width: 0; flex: 1; }
+  .bio p + p { margin-top: 22px; }
+
+  .content { padding: 0 var(--space-60); }
+  .column { border-left: 1px solid var(--color-border-default); border-right: 1px solid var(--color-border-default); }
+
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--color-border-default); }
+  .principle { display: flex; flex-direction: column; gap: 18px; padding: var(--space-40) var(--space-24); }
+  .principle + .principle { border-left: 1px solid var(--color-border-default); }
+  .body { color: var(--color-text-secondary); }
+
+  .experience { display: flex; padding: 40px 32px 40px 29px; border-bottom: 1px solid var(--color-border-default); }
+  .exp-title { width: 434px; flex-shrink: 0; }
+  .list { flex: 1; display: flex; flex-direction: column; gap: 24px; margin: 0; padding: 8px 0 0; list-style: none; }
+  .item { display: flex; align-items: center; gap: 24px; }
+  .logo { width: 52px; height: 52px; object-fit: cover; }
+  .who { display: flex; flex-direction: column; gap: 4px; line-height: 20px; white-space: nowrap; }
+  .timeline { flex: 1; display: flex; align-items: center; gap: 34px; padding-top: 28px; min-width: 0; }
+  .line { flex: 1; height: 1px; background: var(--color-border-default); }
+
+  .team { width: 100%; height: auto; aspect-ratio: 1318 / 533; object-fit: cover; border-bottom: 1px solid var(--color-border-default); }
+
+  .story { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding: 40px 24px; color: var(--color-text-secondary); }
+
+  @media (max-width: 1100px) {
+    .hero { flex-direction: column; padding: 32px 24px; gap: 32px; }
+    .photo { width: 100%; max-width: 383px; height: auto; aspect-ratio: 383 / 431; }
+    .content { padding: 0; }
+    .column { border: 0; }
+    .principles, .story { grid-template-columns: 1fr; }
+    .principle + .principle { border-left: 0; border-top: 1px solid var(--color-border-default); }
+    .experience { flex-direction: column; gap: 32px; padding: 40px 24px; }
+    .exp-title { width: auto; font-size: 56px; line-height: 48px; }
+    .story { gap: 24px; padding: 40px 24px; }
+  }
+</style>

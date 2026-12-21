@@ -1,0 +1,65 @@
+---
+import Icon from "./Icon.astro";
+import { links } from "../data/site";
+interface Props { active: "projects" | "about" }
+const { active } = Astro.props;
+---
+<header class="header bleed-b">
+  <div class="intro">
+    <a class="home" href="/" aria-label="Мира Мальцева — на главную">
+      <img class="avatar" src="/img/avatar.png" width="40" height="40" alt="" />
+      <span class="t-nav hello">Привет, я Мира!</span>
+    </a>
+    <span class="t-caption role">Product designer [B2B\B2E SaaS]</span>
+  </div>
+  <div class="bar">
+    <span class="badge t-badge"><span class="dot" aria-hidden="true"></span>Open to work</span>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class:list={["t-nav", { active: active === "projects" }]} href="/" aria-current={active === "projects" ? "page" : undefined}>Проекты</a>
+      <a class:list={["t-nav", { active: active === "about" }]} href="/about" aria-current={active === "about" ? "page" : undefined}>Обо мне</a>
+    </nav>
+    <div class="links">
+      <a class="t-nav link" href={links.telegram} target="_blank" rel="noopener">Telegram</a>
+      <a class="t-nav link" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a class="t-nav link" href={links.cv} download>CV <Icon name="arrow-down" /></a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    display: grid;
+    grid-template-columns: var(--col-info) var(--col-rest);
+    height: 124px;
+  }
+  .intro { display: flex; align-items: center; gap: 12px; padding-left: var(--space-60); min-width: 0; white-space: nowrap; }
+  .home { display: flex; align-items: center; gap: var(--space-16); }
+  .avatar { border-radius: 50%; transition: opacity .15s; }
+  .hello { color: var(--color-text-primary); transition: color .15s; }
+  .home:hover .hello { color: var(--color-text-accent); }
+  .home:hover .avatar { opacity: .85; }
+  .role { color: var(--color-text-muted); }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding-right: var(--space-60); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 9px 9px 9px 13px;
+    border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm);
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--color-status-success);
+    box-shadow: 0 0 0 4px var(--color-status-success-ring);
+  }
+  .nav { display: flex; gap: 36px; }
+  .nav a, .link { color: var(--color-text-muted); transition: color .15s; }
+  .nav a.active, .nav a:hover, .link:hover { color: var(--color-text-primary); }
+  .links { display: flex; align-items: center; gap: 36px; }
+  .link { display: inline-flex; align-items: center; gap: var(--space-8); }
+
+  @media (max-width: 1100px) {
+    .header { grid-template-columns: 1fr; height: auto; }
+    .intro { padding: 20px 24px 12px; }
+    .bar { padding: 0 24px 20px; flex-wrap: wrap; gap: 16px; }
+    .intro { flex-wrap: wrap; row-gap: 4px; white-space: normal; }
+  }
+</style>

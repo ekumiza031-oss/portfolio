@@ -1,0 +1,20 @@
+---
+import Icon from "./Icon.astro";
+interface Props { href?: string; label: string; disabled?: boolean }
+const { href, label, disabled = false } = Astro.props;
+---
+{disabled
+  ? <span class="button t-button disabled" aria-disabled="true">{label}</span>
+  : <a class="button t-button" href={href}>{label} <Icon name="arrow-up-right" /></a>}
+
+<style>
+  .button {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    padding: 12px 20px 14px;
+    background: var(--color-bg-surface);
+    color: var(--color-text-secondary);
+    transition: background .15s, color .15s;
+  }
+  a.button:hover { background: var(--color-bg-accent); color: var(--color-text-on-accent); }
+  .disabled { color: var(--color-text-subtle); cursor: default; }
+</style>

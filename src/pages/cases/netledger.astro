@@ -1,0 +1,271 @@
+---
+import Base from "../../layouts/Base.astro";
+import TagGroup from "../../components/TagGroup.astro";
+import Icon from "../../components/Icon.astro";
+import { t } from "../../lib/typo";
+import { context, niche, facts, task, problems, problemsNote, process, role, painToSolution, results, next } from "../../data/netledger";
+
+const tags = ["Концепт", "B2B", "SaaS", "MVP", "AI", "2026"];
+
+// Экраны из Figma; файлы 2250 px — 2× ширины слота на десктопе
+const shots = {
+  home: { src: "/img/netledger/home.webp", caption: "Главная: состояние инфраструктуры и блок «Проблемы»" },
+  rack: { src: "/img/netledger/rack.webp", caption: "Карточка стойки: схема спереди и сзади со статусами" },
+  device: { src: "/img/netledger/device.webp", caption: "Карточка устройства: «подтверждено агентом» и место в стойке" },
+  form: { src: "/img/netledger/form.webp", caption: "Форма устройства" },
+};
+---
+<Base title="NetLedger — кейс — Мира Мальцева" active="projects" footerBordered>
+  <article class="case">
+    <section class="hero bleed-b">
+      <div class="info">
+        <nav class="crumbs t-nav" aria-label="Хлебные крошки">
+          <a href="/">Проекты</a> / <span class="accent" aria-current="page">NetLedger</span>
+        </nav>
+        <TagGroup tags={tags} />
+        <h1 class="t-case-title">NetLedger</h1>
+        <p class="t-body lead">{t("Облачный учёт сетевой инфраструктуры для рынка РФ: от исследования рынка и жалоб пользователей до PRD, информационной архитектуры и экранов MVP.")}</p>
+        <dl class="team t-body">
+          <dt>Команда</dt><dd>{t("сделано самостоятельно, без PM и аналитика, вместе с Claude")}</dd>
+          <dt>Моя роль</dt><dd>продуктовый дизайнер</dd>
+        </dl>
+      </div>
+      <div class="cover">
+        <img src="/img/preview-netledger.jpg" width="872" height="557" alt="Экраны NetLedger" />
+      </div>
+      <div class="gutter" aria-hidden="true"></div>
+    </section>
+
+    <section class="row bleed-b" aria-labelledby="s-context">
+      <h2 class="t-h3 label" id="s-context">Контекст и бизнес-цель</h2>
+      <div class="content cols t-body">{context.map((p) => <p>{t(p)}</p>)}</div>
+    </section>
+
+    <section class="row results" aria-labelledby="s-niche">
+      <h2 class="t-h3 label" id="s-niche">Почему это интересно: облачных аналогов в РФ нет</h2>
+      <div class="content">
+        <ul class="result-list">
+          {niche.map((r) => (
+            <li>
+              <h3 class="t-body result-title">{t(r.title)}</h3>
+              <p class="t-body muted">{t(r.body)}</p>
+            </li>
+          ))}
+        </ul>
+        <ul class="metrics">
+          {facts.map((m) => (
+            <li class="metric">
+              <span class="t-metric">{m.value}</span>
+              <span class="t-body-compact">{m.caption.map((c, i) => <>{i > 0 && <br />}{c}</>)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <figure class="panel bleed-b">
+      <div class="frame">
+        <img class="shot" src={shots.home.src} width="2250" height="1266" alt={shots.home.caption} loading="lazy" />
+        <figcaption class="caption t-caption">{shots.home.caption}</figcaption>
+      </div>
+    </figure>
+
+    <section class="row tight-b" aria-labelledby="s-task">
+      <h2 class="t-h3 label" id="s-task">Задача</h2>
+      <p class="content t-body">{t(task)}</p>
+    </section>
+
+    <section class="row tight-t bleed-b" aria-labelledby="s-problems">
+      <h2 class="t-h3 label" id="s-problems">Ключевые проблемы пользователей</h2>
+      <div class="content">
+        <div class="cols t-body problems">{problems.map((p) => <p>{t(p)}</p>)}</div>
+        <p class="t-body muted note">{t(problemsNote)}</p>
+      </div>
+    </section>
+
+    <section class="row bleed-b" aria-labelledby="s-process">
+      <h2 class="t-h3 label" id="s-process">Процесс: сначала документация, потом экраны</h2>
+      <div class="content cols process">
+        {process.map((col) => (
+          <div class="step">
+            <h3 class="t-body result-title">{col.title}</h3>
+            <ul class="t-body muted">{col.items.map((i) => <li>{t(i)}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <figure class="panel bleed-b">
+      <div class="frame">
+        <img class="shot" src={shots.rack.src} width="2250" height="1266" alt={shots.rack.caption} loading="lazy" />
+        <figcaption class="caption t-caption">{shots.rack.caption}</figcaption>
+      </div>
+    </figure>
+
+    <section class="row tight-b" aria-labelledby="s-role">
+      <h2 class="t-h3 label" id="s-role">Моя роль</h2>
+      <div class="content cols t-body">{role.map((p) => <p>{t(p)}</p>)}</div>
+    </section>
+
+    <section class="row tight-t bleed-b" aria-labelledby="s-pains">
+      <h2 class="t-h3 label" id="s-pains">Боль → решение</h2>
+      <ul class="content pains">
+        <li class="pain-head t-tag muted"><span>Боль (источник)</span><span>Решение</span></li>
+        {painToSolution.map((r) => (
+          <li class="pain-row t-body">
+            <span class="muted">{t(r.pain)}</span>
+            <span>{t(r.solution)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <figure class="panel bleed-b">
+      <div class="frame">
+        <img class="shot" src={shots.device.src} width="2250" height="1266" alt={shots.device.caption} loading="lazy" />
+        <figcaption class="caption t-caption">{shots.device.caption}</figcaption>
+      </div>
+    </figure>
+
+    <section class="row bleed-b" aria-labelledby="s-results">
+      <h2 class="t-h3 label" id="s-results">Результат</h2>
+      <ul class="content result-list">
+        {results.map((r) => (
+          <li>
+            <h3 class="t-body result-title">{t(r.title)}</h3>
+            <p class="t-body muted">{t(r.body)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <figure class="panel bleed-b">
+      <div class="frame">
+        <img class="shot" src={shots.form.src} width="2250" height="1266" alt={shots.form.caption} loading="lazy" />
+        <figcaption class="caption t-caption">{shots.form.caption}</figcaption>
+      </div>
+    </figure>
+
+    <section class="row" aria-labelledby="s-next">
+      <h2 class="t-h3 label" id="s-next">Честные границы и что дальше</h2>
+      <div class="content cols t-body">{next.map((p) => <p>{t(p)}</p>)}</div>
+    </section>
+
+    <nav class="case-nav" aria-label="Навигация по кейсам">
+      <a class="nav-link" href="/cases/spm"><Icon name="arrow-left" /> Предыдущий кейс</a>
+      <a class="nav-link" href="/">На главную <Icon name="arrow-right" /></a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  /* Сетка как на главной и в кейсе SPM: 507 / 872 / 61 */
+  .hero, .row {
+    display: grid;
+    grid-template-columns: var(--col-info) var(--col-main) var(--col-gutter);
+  }
+
+  /* ---- Первый экран ---- */
+  .info {
+    display: flex; flex-direction: column; gap: var(--space-20);
+    padding: 40px var(--space-24) 40px var(--space-60);
+    border-right: 1px solid var(--color-border-default);
+  }
+  .crumbs { text-transform: none; color: var(--color-text-secondary); }
+  .crumbs a { transition: color .15s; }
+  .crumbs a:hover { color: var(--color-text-primary); }
+  .lead { color: var(--color-text-secondary); }
+  .team {
+    display: grid; grid-template-columns: 74px 1fr; gap: 20px 16px;
+    margin: 20px 0 0;
+  }
+  .team dt { color: var(--color-text-secondary); }
+  .team dd { margin: 0; }
+  .cover { overflow: hidden; }
+  .cover img { width: 100%; height: 100%; aspect-ratio: 872 / 557; object-fit: cover; }
+  .gutter { border-left: 1px solid var(--color-border-default); }
+
+  /* ---- Строки с заголовком слева ---- */
+  .row { padding: 40px 0; }
+  .row.tight-b { padding-bottom: 20px; }
+  .row.tight-t { padding-top: 20px; }
+  .label { padding: 0 var(--space-24) 0 var(--space-60); }
+  .content { grid-column: 2; min-width: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; align-content: start; }
+  .muted { color: var(--color-text-secondary); }
+  .problems { row-gap: 20px; grid-template-rows: auto auto; grid-auto-flow: column; }
+  .note { margin-top: 24px; }
+
+  .result-list { display: flex; flex-direction: column; gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .result-title { font-weight: 500; margin-bottom: 8px; }
+
+  .results { padding-bottom: 0; }
+  .metrics {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin: 40px 0 0; padding: 0; list-style: none;
+    border: 1px solid var(--color-border-default); border-bottom: 0;
+  }
+  .metric {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-16);
+    min-height: 158px; white-space: nowrap;
+  }
+  .metric + .metric { border-left: 1px solid var(--color-border-default); }
+
+  .process { row-gap: 40px; }
+  .step ul { display: flex; flex-direction: column; gap: 20px; margin: 20px 0 0; padding: 0; list-style: none; }
+
+  /* ---- Боль → решение ---- */
+  .pains { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border-default); }
+  .pain-head, .pain-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    padding: 16px 0; border-bottom: 1px solid var(--color-border-default);
+  }
+  .pain-head { padding: 12px 0; }
+
+  /* ---- Панели с экранами ---- */
+  .panel { margin: 0; padding: 0 var(--space-60); }
+  .frame { position: relative; background: var(--color-bg-surface); padding: 34px 7.4%; }
+  .shot { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+  .caption {
+    position: absolute; left: 20px; bottom: 20px;
+    padding: 4px 12px; border-radius: var(--radius-sm);
+    background: rgb(25 25 25 / 0.8); backdrop-filter: blur(4px);
+    color: var(--color-text-primary);
+  }
+
+  /* ---- Навигация по кейсам ---- */
+  .case-nav { display: flex; justify-content: space-between; gap: 16px; padding: 24px var(--space-60); }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: var(--space-8);
+    padding: 12px 16px;
+    font: 400 18px/20px var(--font-body);
+    background: var(--color-bg-surface);
+    border-radius: var(--radius-sm);
+    transition: background .15s, color .15s;
+  }
+  .nav-link:hover { background: var(--color-bg-accent); color: var(--color-text-on-accent); }
+
+  @media (max-width: 1100px) {
+    .hero, .row { grid-template-columns: 1fr; }
+    .gutter { display: none; }
+    .info { border-right: 0; padding: 32px 24px; }
+    .cover { order: -1; }
+    .row { gap: 20px; padding: 32px 24px; }
+    .label { padding: 0; }
+    .content { grid-column: 1; }
+    .t-case-title { font-size: 56px; line-height: 48px; }
+    .panel { padding: 0; }
+    .frame { padding: 16px; }
+    .caption { position: static; display: inline-block; margin-top: 12px; }
+    .case-nav { padding: 24px; }
+  }
+  @media (max-width: 700px) {
+    .cols { grid-template-columns: 1fr; }
+    .problems { grid-template-rows: none; grid-auto-flow: row; }
+    .metrics { grid-template-columns: 1fr; }
+    .metric { justify-content: flex-start; min-height: 110px; padding: 0 24px; }
+    .metric + .metric { border-left: 0; border-top: 1px solid var(--color-border-default); }
+    .pain-head { display: none; }
+    .pain-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>

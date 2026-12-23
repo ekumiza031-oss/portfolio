@@ -1,0 +1,63 @@
+# Настройки админки (Sveltia CMS). Открывается по адресу /admin
+# Каждое сохранение — коммит в ветку main, после него Vercel пересобирает сайт (~1 мин).
+
+backend:
+  name: github
+  repo: ekumiza031-oss/portfolio
+  branch: main
+
+# Куда складываются загруженные фото и как они называются на сайте
+media_folder: public/img
+public_folder: /img
+
+collections:
+  - name: pages
+    label: Страницы
+    files:
+      - name: about
+        label: Обо мне
+        file: src/data/about.json
+        format: json
+        fields:
+          - { name: title, label: Заголовок вкладки браузера, widget: string }
+
+          - { name: photo, label: Фото в шапке, widget: image, hint: "Вертикальное, около 800×900 px, до 500 КБ" }
+          - { name: photoAlt, label: Подпись к фото (для незрячих и поисковиков), widget: string }
+
+          - name: tags
+            label: Теги под фото
+            widget: list
+            field: { name: tag, label: Тег, widget: string }
+
+          - name: bio
+            label: О себе
+            widget: text
+            hint: "Абзацы разделяйте пустой строкой"
+
+          - name: principles
+            label: Принципы работы
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Заголовок, widget: string, hint: "Слова в *звёздочках* выделяются цветом" }
+              - { name: body, label: Текст, widget: text }
+
+          - { name: experienceTitle, label: Заголовок блока опыта, widget: string }
+          - name: experience
+            label: Опыт работы
+            widget: list
+            summary: "{{fields.company}} — {{fields.period}}"
+            fields:
+              - { name: company, label: Компания, widget: string }
+              - { name: role, label: Должность, widget: string }
+              - { name: period, label: Годы, widget: string, hint: "Например: 2022–2025" }
+              - { name: logo, label: Логотип, widget: image, hint: "Квадратный, 104×104 px" }
+
+          - { name: teamPhoto, label: Фото с командой, widget: image, hint: "Широкое, пропорция ≈ 2.5:1, до 500 КБ" }
+          - { name: teamPhotoAlt, label: Подпись к фото с командой, widget: string }
+
+          - name: story
+            label: История (колонки внизу страницы)
+            widget: list
+            hint: "Каждый элемент — отдельная колонка. Абзацы внутри разделяйте пустой строкой"
+            field: { name: column, label: Колонка, widget: text }

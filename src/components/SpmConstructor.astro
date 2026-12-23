@@ -1,0 +1,194 @@
+---
+// Анимация «Конструктор экрана смены»: блок «Смена» на сетке растягивается вправо и обратно,
+// затем сжимается снизу и обратно; курсор нажимает кнопки изменения размера.
+// Перенесено из Figma (узел 409:278, цикл 5,55 с), keyframes — дословно.
+// Размеры — в «пикселях макета»: --px = 1/438 ширины левой части панели.
+// Кадр в Figma шириной 462, сетка начинается с x = 24 — сцена сдвинута на −24.
+const title = "M10.0399 3.94314H8.26713C8.19895 3.56435 8.07206 3.23102 7.88645 2.94314C7.70085 2.65526 7.47357 2.41094 7.20463 2.21018C6.9357 2.00942 6.63456 1.85791 6.30123 1.75564C5.97168 1.65336 5.6213 1.60223 5.25009 1.60223C4.57963 1.60223 3.97926 1.77079 3.44895 2.10791C2.92244 2.44503 2.50577 2.93935 2.19895 3.59086C1.89592 4.24238 1.74441 5.03783 1.74441 5.97723C1.74441 6.9242 1.89592 7.72344 2.19895 8.37496C2.50577 9.02647 2.92433 9.5189 3.45463 9.85223C3.98494 10.1856 4.58153 10.3522 5.24441 10.3522C5.61183 10.3522 5.96032 10.303 6.28986 10.2045C6.6232 10.1022 6.92433 9.95261 7.19327 9.75564C7.46221 9.55867 7.68948 9.31814 7.87509 9.03405C8.06448 8.74617 8.19516 8.41662 8.26713 8.04541L10.0399 8.05109C9.94516 8.62306 9.76145 9.14958 9.48873 9.63064C9.21979 10.1079 8.8732 10.5208 8.44895 10.8693C8.0285 11.214 7.54744 11.481 7.00577 11.6704C6.4641 11.8598 5.8732 11.9545 5.23304 11.9545C4.22547 11.9545 3.32774 11.7159 2.53986 11.2386C1.75198 10.7575 1.13077 10.07 0.676225 9.17609C0.225468 8.28215 0 7.21586 0 5.97723C0 4.7348 0.227362 3.66852 0.681907 2.77836C1.13645 1.88442 1.75766 1.19882 2.54554 0.721546C3.33342 0.240486 4.22926 0 5.23304 0C5.85047 0 6.42623 0.0889707 6.96032 0.267001C7.4982 0.441243 7.98115 0.698819 8.40918 1.03973C8.83721 1.37685 9.19138 1.78973 9.47168 2.27836C9.75198 2.76321 9.94138 3.31814 10.0399 3.94314ZM16.9021 9.69314L19.7203 3.06814H21.1862L17.5328 11.7954H16.2714L12.6919 3.06814H14.1407L16.9021 9.69314ZM13.6691 3.06814V11.7954H12.0044V3.06814H13.6691ZM20.1805 11.7954V3.06814H21.8339V11.7954H20.1805ZM27.8595 11.9715C26.9996 11.9715 26.2591 11.7878 25.6379 11.4204C25.0204 11.0492 24.5432 10.5284 24.2061 9.85791C23.8727 9.18367 23.7061 8.3939 23.7061 7.48859C23.7061 6.59465 23.8727 5.80677 24.2061 5.12496C24.5432 4.44314 25.0129 3.91094 25.6151 3.52836C26.2212 3.14579 26.9295 2.9545 27.7401 2.9545C28.2326 2.9545 28.7098 3.03594 29.172 3.19882C29.6341 3.3617 30.0489 3.61738 30.4163 3.96586C30.7837 4.31435 31.0735 4.767 31.2856 5.32382C31.4977 5.87685 31.6038 6.5492 31.6038 7.34086V7.94314H24.6663V6.67041H29.939C29.939 6.22344 29.8481 5.82761 29.6663 5.48291C29.4845 5.13443 29.2288 4.8598 28.8992 4.65905C28.5735 4.45829 28.1909 4.35791 27.7515 4.35791C27.2742 4.35791 26.8576 4.47533 26.5015 4.71018C26.1492 4.94124 25.8765 5.24427 25.6833 5.61927C25.4939 5.99049 25.3992 6.3939 25.3992 6.8295V7.82382C25.3992 8.40715 25.5015 8.90336 25.7061 9.31246C25.9144 9.72155 26.2042 10.034 26.5754 10.25C26.9466 10.4621 27.3803 10.5681 27.8765 10.5681C28.1985 10.5681 28.492 10.5227 28.7572 10.4318C29.0223 10.3371 29.2515 10.1969 29.4447 10.0113C29.6379 9.82571 29.7856 9.59655 29.8879 9.32382L31.4958 9.61359C31.367 10.0871 31.136 10.5018 30.8026 10.8579C30.4731 11.2102 30.0583 11.4848 29.5583 11.6818C29.0621 11.875 28.4958 11.9715 27.8595 11.9715ZM39.4035 6.69882V8.17041H34.6762V6.69882H39.4035ZM35.1535 3.06814V11.7954H33.4887V3.06814H35.1535ZM40.591 3.06814V11.7954H38.9319V3.06814H40.591ZM45.4035 11.9886C44.8505 11.9886 44.3505 11.8863 43.9035 11.6818C43.4565 11.4734 43.1024 11.1723 42.841 10.7784C42.5834 10.3844 42.4546 9.90147 42.4546 9.3295C42.4546 8.83708 42.5493 8.43177 42.7387 8.11359C42.9281 7.79541 43.1838 7.54352 43.5058 7.35791C43.8277 7.1723 44.1876 7.03215 44.5853 6.93746C44.983 6.84276 45.3883 6.77079 45.8012 6.72155C46.324 6.66094 46.7482 6.6117 47.074 6.57382C47.3997 6.53215 47.6365 6.46586 47.7842 6.37496C47.9319 6.28405 48.0058 6.13632 48.0058 5.93177V5.892C48.0058 5.39579 47.8656 5.01132 47.5853 4.73859C47.3088 4.46586 46.8959 4.3295 46.3467 4.3295C45.7747 4.3295 45.324 4.45639 44.9944 4.71018C44.6686 4.96018 44.4433 5.23859 44.3183 5.54541L42.7217 5.18177C42.9111 4.65147 43.1876 4.22344 43.5512 3.89768C43.9186 3.56814 44.341 3.3295 44.8183 3.18177C45.2955 3.03026 45.7974 2.9545 46.324 2.9545C46.6724 2.9545 47.0418 2.99617 47.4319 3.0795C47.8258 3.15905 48.1933 3.30677 48.5342 3.52268C48.8789 3.73859 49.1611 4.0473 49.3808 4.44882C49.6005 4.84655 49.7103 5.36359 49.7103 5.99996V11.7954H48.0512V10.6022H47.983C47.8732 10.8219 47.7084 11.0378 47.4887 11.25C47.269 11.4621 46.9868 11.6382 46.6421 11.7784C46.2974 11.9185 45.8846 11.9886 45.4035 11.9886ZM45.7728 10.625C46.2425 10.625 46.644 10.5322 46.9774 10.3465C47.3145 10.1609 47.5702 9.91852 47.7444 9.61927C47.9224 9.31624 48.0115 8.99238 48.0115 8.64768V7.52268C47.9508 7.58329 47.8334 7.64011 47.6592 7.69314C47.4887 7.74238 47.2936 7.78594 47.074 7.82382C46.8543 7.85791 46.6402 7.89011 46.4319 7.92041C46.2236 7.94693 46.0493 7.96965 45.9092 7.98859C45.5796 8.03026 45.2785 8.10033 45.0058 8.19882C44.7368 8.2973 44.5209 8.43935 44.358 8.62496C44.199 8.80677 44.1194 9.0492 44.1194 9.35223C44.1194 9.77268 44.2747 10.0909 44.5853 10.3068C44.8959 10.5189 45.2918 10.625 45.7728 10.625Z";
+
+// Шевроны внутри кнопки 32×32
+const chevron = {
+  up: "M9 19.5L16 12.5L23 19.5",
+  down: "M9 12.5L16 19.5L23 12.5",
+  left: "M19.5 9L12.5 16L19.5 23",
+  right: "M12.5 9L19.5 16L12.5 23",
+};
+---
+<div class="ctor" aria-hidden="true" data-ctor>
+  <img class="grid" src="/img/spm/anim/ctor-grid.svg" alt="" width="437" height="350" />
+
+  <div class="stage">
+    <!-- Выбранный блок 3 × 4 ячейки -->
+    <div class="block">
+      <svg class="inner" viewBox="0 0 349.4 219" fill="none" stroke="#34B9DD" stroke-opacity="0.38" stroke-dasharray="2 4">
+        <path d="M87.6 0V219M175.2 0V219M262.8 0V219" />
+        <path d="M0 54.8H349.4M0 109.5H349.4M0 164.3H349.4" />
+      </svg>
+      <svg class="title" viewBox="0 0 50 12" fill="none"><path d={title} fill="#fff" /></svg>
+      <div class="actions">
+        <span class="act"><svg viewBox="0 0 32 32" fill="none" stroke="#A7ACB8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(6 6)"><path d="M18.4004 10C18.4004 14.4183 14.8187 18 10.4004 18C5.98211 18 2.40039 14.4183 2.40039 10C2.40039 5.58172 5.98211 2 10.4004 2C14.8187 2 18.4004 5.58172 18.4004 10Z" /><path d="M10.4004 9.30428V13.4782M10.4004 6.24341H10.4143" /></g></svg></span>
+        <span class="act"><svg viewBox="0 0 32 32" fill="#A7ACB8"><path transform="translate(6.5 7)" d="M13.8047 1.125C16.0178 1.12515 17.8125 2.91962 17.8125 5.13281L17.8066 5.25C17.7787 5.52091 17.6546 5.77476 17.4551 5.96387L8.3584 14.582L8.19727 14.7236C7.80991 15.0413 7.34793 15.2578 6.85352 15.3516L3.25586 16.0332L3.12598 16.0488C2.48136 16.0875 1.95256 15.4986 2.09082 14.8438L2.77539 11.6025C2.90119 11.0067 3.20537 10.4628 3.64746 10.0439L12.71 1.45898C12.9362 1.2447 13.2362 1.12504 13.5479 1.125H13.8047ZM4.67969 11.1328C4.4587 11.3422 4.3061 11.6143 4.24316 11.9121L3.71289 14.4189L6.57422 13.8779C6.85644 13.8244 7.11758 13.6907 7.32617 13.4932L10.6113 10.3809L13.3359 7.79883C13.2601 6.48219 12.1715 5.43764 10.8359 5.4375H10.6914L4.67969 11.1328ZM12.0684 4.13184C13.2497 4.51349 14.1907 5.42806 14.6084 6.59277L16.3047 4.98633C16.2289 3.66969 15.1403 2.62514 13.8047 2.625H13.6602L12.0684 4.13184Z" /></svg></span>
+        <span class="act"><svg viewBox="0 0 32 32" fill="#A7ACB8"><path transform="translate(7 7)" d="M10.375 0.5625C11.4795 0.562527 12.375 1.45795 12.375 2.5625V3.375H15.1875L15.1836 3.46875H15.4688C15.8829 3.46878 16.2188 3.80455 16.2188 4.21875C16.2188 4.63295 15.8829 4.96872 15.4688 4.96875H15.1211L14.7451 14L14.7178 14.2969C14.5115 15.7602 13.2548 16.8749 11.7471 16.875H6.25293L5.95508 16.8604C4.58221 16.725 3.47477 15.6629 3.28223 14.2969L3.25488 14L2.87891 4.96875H2.53125C2.11706 4.96872 1.78125 4.63295 1.78125 4.21875C1.78125 3.80455 2.11706 3.46878 2.53125 3.46875H2.81641L2.8125 3.375H5.625V2.5625C5.625 1.45793 6.52043 0.5625 7.625 0.5625H10.375ZM12.375 4.96875V5.0625H5.625V4.96875H4.38086L4.75391 13.9375C4.78741 14.7409 5.44881 15.375 6.25293 15.375H11.7471C12.5511 15.3749 13.2126 14.7409 13.2461 13.9375L13.6191 4.96875H12.375ZM7.3125 6.5625C7.72659 6.56265 8.0625 6.89838 8.0625 7.3125V12.9375C8.0625 13.3516 7.72659 13.6874 7.3125 13.6875C6.89829 13.6875 6.5625 13.3517 6.5625 12.9375V7.3125C6.5625 6.89829 6.89829 6.5625 7.3125 6.5625ZM10.6875 6.5625C11.1016 6.56265 11.4375 6.89838 11.4375 7.3125V12.9375C11.4375 13.3516 11.1016 13.6874 10.6875 13.6875C10.2733 13.6875 9.9375 13.3517 9.9375 12.9375V7.3125C9.9375 6.89829 10.2733 6.5625 10.6875 6.5625ZM7.625 2.0625C7.34886 2.0625 7.125 2.28636 7.125 2.5625V3.375H10.875V2.5625C10.875 2.28637 10.6511 2.06253 10.375 2.0625H7.625Z" /></svg></span>
+      </div>
+      <span class="move"><svg viewBox="0 0 34 34" fill="none" stroke="#A7ACB8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(7 7)" d="M10 2.5V10.5M12.6667 5.16667L10 2.5L7.33333 5.16667M10 10.5V18.5M10 10.5H2M10 10.5H18M12.6667 15.8333L10 18.5L7.33333 15.8333M4.66667 13.1667L2 10.5L4.66667 7.83333M15.3333 13.1667L18 10.5L15.3333 7.83333" /></svg></span>
+    </div>
+
+    <!-- Кнопки изменения размера -->
+    <div class="edge top">
+      <span class="btn"><svg viewBox="0 0 32 32"><path d={chevron.up} /></svg></span>
+      <span class="btn"><svg viewBox="0 0 32 32"><path d={chevron.down} /></svg></span>
+    </div>
+    <div class="edge bottom">
+      <span class="btn b-grow-down"><svg viewBox="0 0 32 32"><path d={chevron.down} /></svg></span>
+      <span class="btn b-shrink-bottom"><svg viewBox="0 0 32 32"><path d={chevron.up} /></svg></span>
+    </div>
+    <div class="edge left">
+      <span class="btn"><svg viewBox="0 0 32 32"><path d={chevron.left} /></svg></span>
+      <span class="btn"><svg viewBox="0 0 32 32"><path d={chevron.right} /></svg></span>
+    </div>
+    <div class="edge right">
+      <span class="btn b-grow-right"><svg viewBox="0 0 32 32"><path d={chevron.right} /></svg></span>
+      <span class="btn b-shrink-right"><svg viewBox="0 0 32 32"><path d={chevron.left} /></svg></span>
+    </div>
+
+    <svg class="cursor" viewBox="0 0 22 27" fill="none">
+      <path transform="translate(2.5 2.5)" d="M0 0L0 18.6L5 13.9L9.1 21.8L12.5 20.05L8.55 12.45L15.7 11.95L0 0Z" fill="#fff" stroke="#141518" stroke-width="1.55" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <span class="caption t-caption">Конфигуратор экрана смен</span>
+</div>
+
+<script>
+  // Анимация стартует, когда блок появляется на экране, и встаёт на паузу вне экрана
+  const ctors = document.querySelectorAll<HTMLElement>("[data-ctor]");
+  const ctorIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      e.target.classList.toggle("paused", !e.isIntersecting);
+      if (e.isIntersecting) e.target.classList.add("on");
+    }
+  }, { threshold: 0.25 });
+  ctors.forEach((el) => ctorIo.observe(el));
+</script>
+
+<style>
+  .ctor {
+    --px: calc(100cqw / 438);
+    --t: 5.55s;
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: calc(438 / 1320 * 100%);
+    container-type: inline-size;
+    overflow: hidden;
+    background: #1b1a1d;
+    box-shadow: inset 0 0 0 1px #2a2929;
+    pointer-events: none;
+  }
+  .grid { position: absolute; left: 0; top: 0; width: calc(437 * var(--px)); height: calc(350 * var(--px)); max-width: none; }
+  .stage { position: absolute; left: calc(-24 * var(--px)); top: 0; width: calc(462 * var(--px)); height: calc(350 * var(--px)); }
+  .stage > *, .block > * { position: absolute; }
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+  /* ---- блок ---- */
+  .block {
+    left: calc(87 * var(--px)); top: calc(64 * var(--px));
+    width: calc(262.8 * var(--px)); height: calc(219 * var(--px));
+    background: #232225;
+    border-radius: calc(12 * var(--px));
+    overflow: hidden;
+  }
+  .block::after { /* обводка поверх содержимого, как в Figma (inside 1.5) */
+    content: ""; position: absolute; inset: 0;
+    border: calc(1.5 * var(--px)) solid #34b9dd;
+    border-radius: inherit;
+  }
+  .inner { left: 0; top: 0; width: calc(349.4 * var(--px)); height: calc(219 * var(--px)); }
+  .title { left: calc(16.9 * var(--px)); top: calc(33.2 * var(--px)); width: calc(50 * var(--px)); height: calc(12 * var(--px)); }
+  .actions { left: calc(142 * var(--px)); top: calc(23 * var(--px)); display: flex; gap: calc(4 * var(--px)); }
+  .act, .move, .btn {
+    position: relative; display: block; box-sizing: border-box;
+    width: calc(32 * var(--px)); height: calc(32 * var(--px));
+    border: calc(1 * var(--px)) solid #303030;
+    border-radius: calc(6 * var(--px));
+    background: #232225;
+  }
+  .act svg, .move svg, .btn svg { position: absolute; inset: calc(-1 * var(--px)); width: auto; height: auto; }
+  .move { position: absolute; left: calc(114.4 * var(--px)); top: calc(92.5 * var(--px)); width: calc(34 * var(--px)); height: calc(34 * var(--px)); border-color: #41444b; }
+
+  /* ---- кнопки изменения размера ---- */
+  .edge { display: flex; gap: calc(4 * var(--px)); }
+  .edge.left, .edge.right { flex-direction: column; }
+  .top    { left: calc(185 * var(--px));   top: calc(49 * var(--px)); }
+  .bottom { left: calc(185 * var(--px));   top: calc(268 * var(--px)); }
+  .left   { left: calc(71.6 * var(--px));  top: calc(139.5 * var(--px)); }
+  .right  { left: calc(334.4 * var(--px)); top: calc(139.5 * var(--px)); }
+  .btn { border-color: #41444b; }
+  .btn path { fill: none; stroke: #a7acb8; stroke-width: 1.6875; stroke-linecap: round; stroke-linejoin: round; }
+
+  .cursor {
+    left: calc(381.5 * var(--px)); top: calc(118.5 * var(--px));
+    width: calc(22 * var(--px)); height: calc(27 * var(--px));
+    transform-origin: 11.364% 9.259%;
+  }
+
+  /* ---- анимация (Figma 409:278, 5,55 с; на сайте — по кругу) ---- */
+  .on .block   { animation: kf_409_294_height_0 var(--t) linear infinite, kf_409_294_width_0 var(--t) linear infinite; }
+  .on .actions { animation: kf_409_302_translate_0 var(--t) linear infinite; }
+  .on .move    { animation: kf_409_312_translate_0 var(--t) linear infinite; }
+  .on .top     { animation: kf_409_317_translate_0 var(--t) linear infinite; }
+  .on .bottom  { animation: kf_409_326_translate_0 var(--t) linear infinite; }
+  .on .left    { animation: kf_409_335_translate_0 var(--t) linear infinite; }
+  .on .right   { animation: kf_409_344_translate_0 var(--t) linear infinite; }
+  .on .b-grow-right     { animation: kf_409_345_background-color_0 var(--t) linear infinite, kf_409_345_border-color_0 var(--t) linear infinite; }
+  .on .b-grow-right path { animation: kf_409_348_stroke_0 var(--t) linear infinite; }
+  .on .b-shrink-right   { animation: kf_409_349_background-color_0 var(--t) linear infinite, kf_409_349_border-color_0 var(--t) linear infinite; }
+  .on .b-shrink-right path { animation: kf_409_352_stroke_0 var(--t) linear infinite; }
+  .on .b-shrink-bottom  { animation: kf_409_331_background-color_0 var(--t) linear infinite, kf_409_331_border-color_0 var(--t) linear infinite; }
+  .on .b-shrink-bottom path { animation: kf_409_334_stroke_0 var(--t) linear infinite; }
+  .on .b-grow-down      { animation: kf_409_327_background-color_0 var(--t) linear infinite, kf_409_327_border-color_0 var(--t) linear infinite; }
+  .on .b-grow-down path { animation: kf_409_330_stroke_0 var(--t) linear infinite; }
+  /* В Figma курсор в конце не возвращается в начало — на стыке цикла он гаснет и появляется заново */
+  .on .cursor  { animation: kf_409_354_scale_0 var(--t) linear infinite, kf_409_354_translate_0 var(--t) linear infinite, ctor-cursor-loop var(--t) linear infinite; }
+  /* Подпись — как «Было / Стало» в ползунке сравнения */
+  .caption {
+    position: absolute; left: 20px; bottom: 20px; z-index: 1;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(25, 25, 25, 0.8);
+    backdrop-filter: blur(4px);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+  @media (max-width: 700px) { .caption { left: 8px; bottom: 8px; padding: 2px 8px; } }
+
+  .paused, .paused * { animation-play-state: paused !important; }
+
+  @keyframes kf_409_294_height_0 { 0% { height: calc(219 * var(--px)); } 53.153% { animation-timing-function: ease-in-out; height: calc(219 * var(--px)); } 61.081% { height: calc(165 * var(--px)); } 74.595% { animation-timing-function: ease-in-out; height: calc(165 * var(--px)); } 82.523% { height: calc(219 * var(--px)); } 100% { height: calc(219 * var(--px)); } }
+  @keyframes kf_409_294_width_0 { 0% { width: calc(262.8 * var(--px)); } 9.009% { animation-timing-function: ease-in-out; width: calc(262.8 * var(--px)); } 17.658% { width: calc(349.4 * var(--px)); } 30.27% { animation-timing-function: ease-in-out; width: calc(349.4 * var(--px)); } 38.198% { width: calc(262.8 * var(--px)); } 100% { width: calc(262.8 * var(--px)); } }
+  @keyframes kf_409_302_translate_0 { 0% { translate: 0 0; } 9.009% { animation-timing-function: ease-in-out; translate: 0 0; } 17.658% { translate: calc(86.6 * var(--px)) 0; } 30.27% { animation-timing-function: ease-in-out; translate: calc(86.6 * var(--px)) 0; } 38.198% { translate: 0 0; } 100% { translate: 0 0; } }
+  @keyframes kf_409_312_translate_0 { 0% { translate: 0 0; } 9.009% { animation-timing-function: ease-in-out; translate: 0 0; } 17.658% { translate: calc(43.3 * var(--px)) 0; } 30.27% { animation-timing-function: ease-in-out; translate: calc(43.3 * var(--px)) 0; } 38.198% { translate: 0 0; } 53.153% { animation-timing-function: ease-in-out; translate: 0 0; } 61.081% { translate: 0 calc(-27 * var(--px)); } 74.595% { animation-timing-function: ease-in-out; translate: 0 calc(-27 * var(--px)); } 82.523% { translate: 0 0; } 100% { translate: 0 0; } }
+  @keyframes kf_409_317_translate_0 { 0% { translate: 0 0; } 9.009% { animation-timing-function: ease-in-out; translate: 0 0; } 17.658% { translate: calc(43.3 * var(--px)) 0; } 30.27% { animation-timing-function: ease-in-out; translate: calc(43.3 * var(--px)) 0; } 38.198% { translate: 0 0; } 100% { translate: 0 0; } }
+  @keyframes kf_409_326_translate_0 { 0% { translate: 0 0; } 9.009% { animation-timing-function: ease-in-out; translate: 0 0; } 17.658% { translate: calc(43.3 * var(--px)) 0; } 30.27% { animation-timing-function: ease-in-out; translate: calc(43.3 * var(--px)) 0; } 38.198% { translate: 0 0; } 53.153% { animation-timing-function: ease-in-out; translate: 0 0; } 61.081% { translate: 0 calc(-54 * var(--px)); } 74.595% { animation-timing-function: ease-in-out; translate: 0 calc(-54 * var(--px)); } 82.523% { translate: 0 0; } 100% { translate: 0 0; } }
+  @keyframes kf_409_335_translate_0 { 0% { translate: 0 0; } 53.153% { animation-timing-function: ease-in-out; translate: 0 0; } 61.081% { translate: 0 calc(-27 * var(--px)); } 74.595% { animation-timing-function: ease-in-out; translate: 0 calc(-27 * var(--px)); } 82.523% { translate: 0 0; } 100% { translate: 0 0; } }
+  @keyframes kf_409_344_translate_0 { 0% { translate: 0 0; } 9.009% { animation-timing-function: ease-in-out; translate: 0 0; } 17.658% { translate: calc(86.6 * var(--px)) 0; } 30.27% { animation-timing-function: ease-in-out; translate: calc(86.6 * var(--px)) 0; } 38.198% { translate: 0 0; } 53.153% { animation-timing-function: ease-in-out; translate: 0 0; } 61.081% { translate: 0 calc(-27 * var(--px)); } 74.595% { animation-timing-function: ease-in-out; translate: 0 calc(-27 * var(--px)); } 82.523% { translate: 0 0; } 100% { translate: 0 0; } }
+
+  @keyframes kf_409_345_background-color_0 { 0% { background-color: #232225; } 8.793% { background-color: #232225; } 9.009% { background-color: #284F5C; } 11.532% { background-color: #284F5C; } 15.135% { background-color: #232225; } 100% { background-color: #232225; } }
+  @keyframes kf_409_345_border-color_0 { 0% { border-color: #41444B; } 8.793% { border-color: #41444B; } 9.009% { border-color: #36A7C7; } 11.532% { border-color: #36A7C7; } 15.135% { border-color: #41444B; } 100% { border-color: #41444B; } }
+  @keyframes kf_409_348_stroke_0 { 0% { stroke: #A7ACB8; } 8.793% { stroke: #A7ACB8; } 9.009% { stroke: #EAF5F7; } 11.532% { stroke: #EAF5F7; } 15.135% { stroke: #A7ACB8; } 100% { stroke: #A7ACB8; } }
+  @keyframes kf_409_349_background-color_0 { 0% { background-color: #232225; } 26.306% { background-color: #232225; } 28.468% { background-color: #284F5C; } 32.613% { background-color: #284F5C; } 36.216% { background-color: #232225; } 100% { background-color: #232225; } }
+  @keyframes kf_409_349_border-color_0 { 0% { border-color: #41444B; } 26.306% { border-color: #41444B; } 28.468% { border-color: #36A7C7; } 32.613% { border-color: #36A7C7; } 36.216% { border-color: #41444B; } 100% { border-color: #41444B; } }
+  @keyframes kf_409_352_stroke_0 { 0% { stroke: #A7ACB8; } 26.306% { stroke: #A7ACB8; } 28.468% { stroke: #EAF5F7; } 32.613% { stroke: #EAF5F7; } 36.216% { stroke: #A7ACB8; } 100% { stroke: #A7ACB8; } }
+  @keyframes kf_409_331_background-color_0 { 0% { background-color: #232225; } 49.189% { background-color: #232225; } 51.351% { background-color: #284F5C; } 55.495% { background-color: #284F5C; } 59.099% { background-color: #232225; } 100% { background-color: #232225; } }
+  @keyframes kf_409_331_border-color_0 { 0% { border-color: #41444B; } 49.189% { border-color: #41444B; } 51.351% { border-color: #36A7C7; } 55.495% { border-color: #36A7C7; } 59.099% { border-color: #41444B; } 100% { border-color: #41444B; } }
+  @keyframes kf_409_334_stroke_0 { 0% { stroke: #A7ACB8; } 49.189% { stroke: #A7ACB8; } 51.351% { stroke: #EAF5F7; } 55.495% { stroke: #EAF5F7; } 59.099% { stroke: #A7ACB8; } 100% { stroke: #A7ACB8; } }
+  @keyframes kf_409_327_background-color_0 { 0% { background-color: #232225; } 70.631% { background-color: #232225; } 72.793% { background-color: #284F5C; } 76.937% { background-color: #284F5C; } 80.541% { background-color: #232225; } 100% { background-color: #232225; } }
+  @keyframes kf_409_327_border-color_0 { 0% { border-color: #41444B; } 70.631% { border-color: #41444B; } 72.793% { border-color: #36A7C7; } 76.937% { border-color: #36A7C7; } 80.541% { border-color: #41444B; } 100% { border-color: #41444B; } }
+  @keyframes kf_409_330_stroke_0 { 0% { stroke: #A7ACB8; } 70.631% { stroke: #A7ACB8; } 72.793% { stroke: #EAF5F7; } 76.937% { stroke: #EAF5F7; } 80.541% { stroke: #A7ACB8; } 100% { stroke: #A7ACB8; } }
+
+  @keyframes kf_409_354_scale_0 { 0% { scale: 1; } 8.216% { animation-timing-function: ease-out; scale: 1; } 9.658% { animation-timing-function: ease-out; scale: 0.79; } 11.568% { scale: 1; } 29.477% { animation-timing-function: ease-out; scale: 1; } 30.919% { animation-timing-function: ease-out; scale: 0.79; } 32.829% { scale: 1; } 52.36% { animation-timing-function: ease-out; scale: 1; } 53.802% { animation-timing-function: ease-out; scale: 0.79; } 55.712% { scale: 1; } 73.802% { animation-timing-function: ease-out; scale: 1; } 75.243% { animation-timing-function: ease-out; scale: 0.79; } 77.153% { scale: 1; } 100% { scale: 1; } }
+  @keyframes kf_409_354_translate_0 { 0% { translate: 0 0; } 2.883% { animation-timing-function: ease-in-out; translate: 0 0; } 7.748% { translate: calc(-33.6 * var(--px)) calc(34.5 * var(--px)); } 9.009% { animation-timing-function: ease-in-out; translate: calc(-33.6 * var(--px)) calc(34.5 * var(--px)); } 17.658% { translate: calc(53 * var(--px)) calc(34.5 * var(--px)); } 22.342% { animation-timing-function: ease-in-out; translate: calc(53 * var(--px)) calc(34.5 * var(--px)); } 28.468% { translate: calc(53 * var(--px)) calc(70.5 * var(--px)); } 30.27% { animation-timing-function: ease-in-out; translate: calc(53 * var(--px)) calc(70.5 * var(--px)); } 38.198% { translate: calc(-33.6 * var(--px)) calc(70.5 * var(--px)); } 42.162% { animation-timing-function: ease-in-out; translate: calc(-33.6 * var(--px)) calc(70.5 * var(--px)); } 51.351% { translate: calc(-147 * var(--px)) calc(163 * var(--px)); } 53.153% { animation-timing-function: ease-in-out; translate: calc(-147 * var(--px)) calc(163 * var(--px)); } 61.081% { translate: calc(-147 * var(--px)) calc(109 * var(--px)); } 65.946% { animation-timing-function: ease-in-out; translate: calc(-147 * var(--px)) calc(109 * var(--px)); } 72.793% { translate: calc(-183 * var(--px)) calc(109 * var(--px)); } 74.595% { animation-timing-function: ease-in-out; translate: calc(-183 * var(--px)) calc(109 * var(--px)); } 82.523% { translate: calc(-183 * var(--px)) calc(163 * var(--px)); } 85.045% { animation-timing-function: ease-in-out; translate: calc(-183 * var(--px)) calc(163 * var(--px)); } 91.532% { translate: calc(-110 * var(--px)) calc(196 * var(--px)); } 100% { translate: calc(-110 * var(--px)) calc(196 * var(--px)); } }
+  @keyframes ctor-cursor-loop { 0% { opacity: 0; } 2.5% { opacity: 1; } 95% { opacity: 1; } 100% { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .on *, .on { animation: none !important; }
+  }
+</style>

@@ -1,0 +1,149 @@
+---
+// Анимация «Отправка события» (Figma, секция 411:41206 — 4 статичных кадра 1920×1080).
+// Шаги: кадр покоя → курсор нажимает строку таблицы → справа выезжает панель «Рабочая область»
+// (без затемнения фона) → нажатие «Отправить» → тост «Данные по событию отправлены». Цикл 10 с.
+// Слои вырезаны из кадров; размеры внутри экрана — в «пикселях макета»: --px = 1/1920 ширины экрана.
+---
+<div class="flow" role="img" aria-label="Рабочая область события: выбор события в таблице, отправка данных и уведомление об успехе" data-flow>
+  <div class="screen">
+    <img class="base" src="/img/spm/flow/base.webp" width="1920" height="1080" alt="" loading="lazy" />
+    <img class="row" src="/img/spm/flow/row.webp" width="1920" height="49" alt="" loading="lazy" />
+    <div class="panel">
+      <img src="/img/spm/flow/panel.webp" width="1276" height="1080" alt="" loading="lazy" />
+      <span class="press"></span>
+    </div>
+    <img class="toast" src="/img/spm/flow/toast.png" width="344" height="62" alt="" loading="lazy" />
+
+    <div class="cursor">
+      <svg class="arrow" viewBox="0 0 22 27" fill="none">
+        <path transform="translate(2.5 2.5)" d="M0 0L0 18.6L5 13.9L9.1 21.8L12.5 20.05L8.55 12.45L15.7 11.95L0 0Z" fill="#fff" stroke="#141518" stroke-width="1.55" stroke-linejoin="round" />
+      </svg>
+      <svg class="hand" viewBox="0 0 32 32" fill="none">
+        <path d="M12.982 16L12.0954 14.6453C11.49 13.7203 10.2005 13.3829 9.21416 13.89L9.44399 13.7718C9.1992 13.8977 9.08183 14.2114 9.18261 14.4721L10.4099 17.6474C10.6044 18.1508 11.1013 18.8627 11.5131 19.2203C11.5131 19.2203 13.982 21.2639 13.982 22.03V23H20.982V22.03C20.982 21.2639 22.4909 18.8507 22.4909 18.8507C22.7686 18.3816 23.0001 17.5552 23.0001 17.0066V12.9718C22.982 12.0785 22.2227 11.3545 21.2857 11.3545C20.817 11.3545 20.4373 11.7165 20.4373 12.1634V12.4866C20.4373 11.5933 19.678 10.8693 18.7411 10.8693C18.2723 10.8693 17.8927 11.2313 17.8927 11.6782V12.0013C17.8927 11.108 17.1333 10.3841 16.1964 10.3841C15.7276 10.3841 15.348 10.7461 15.348 11.193V11.5161C15.348 11.3726 15.3326 11.2584 15.303 11.168L15.0442 7.00121C15.0092 6.43776 14.5343 6 13.982 6C13.4259 6 12.982 6.44763 12.982 6.99981V16Z" fill="#fff" stroke="#353E50" stroke-width="1.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Анимация стартует, когда блок появляется на экране, и встаёт на паузу вне экрана
+  const flows = document.querySelectorAll<HTMLElement>("[data-flow]");
+  const flowIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      e.target.classList.toggle("paused", !e.isIntersecting);
+      if (e.isIntersecting) e.target.classList.add("on");
+    }
+  }, { threshold: 0.25 });
+  flows.forEach((el) => flowIo.observe(el));
+</script>
+
+<style>
+  /* Синяя подложка 1320×700, экран 1920×1080 вписан как в макете (x 137, y 63, ширина 1033) */
+  .flow {
+    position: relative;
+    aspect-ratio: 1320 / 700;
+    background: #81a5ef;
+  }
+  .screen {
+    --px: calc(100cqw / 1920);
+    --t: 10s;
+    position: absolute;
+    left: calc(274 / 2640 * 100%); top: calc(126 / 1400 * 100%);
+    width: calc(2066 / 2640 * 100%); aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    overflow: hidden;
+  }
+  .screen > * { position: absolute; }
+  .screen img { display: block; max-width: none; }
+  .base { inset: 0; width: 100%; height: 100%; }
+  .row { left: 0; top: calc(489 * var(--px)); width: 100%; height: calc(49 * var(--px)); opacity: 0; }
+
+  .panel {
+    left: calc(644 * var(--px)); top: 0;
+    width: calc(1276 * var(--px)); height: 100%;
+    box-shadow: calc(30 * var(--px)) 0 calc(80 * var(--px)) rgb(0 0 0 / 0.25);
+    translate: calc(100% + 80 * var(--px)) 0;
+  }
+  .panel img { width: 100%; height: 100%; }
+  /* нажатие «Отправить» (кнопка 1794,1024 106×36 в кадре) */
+  .press {
+    position: absolute;
+    left: calc((1794 - 644) * var(--px)); top: calc(1024 * var(--px));
+    width: calc(106 * var(--px)); height: calc(36 * var(--px));
+    border-radius: calc(6 * var(--px));
+    background: rgb(0 0 0 / 0.22);
+    opacity: 0;
+  }
+  .toast {
+    left: calc(793 * var(--px)); top: calc(1004 * var(--px));
+    width: calc(344 * var(--px)); height: calc(62 * var(--px));
+    opacity: 0;
+    filter: drop-shadow(0 calc(8 * var(--px)) calc(16 * var(--px)) rgb(0 0 0 / 0.35));
+  }
+
+  /* Курсор: точка (0,0) обёртки — «кончик» курсора; размер ×1,4 от макета, чтобы было заметно */
+  .cursor {
+    left: 0; top: 0; width: 0; height: 0;
+    translate: calc(1180 * var(--px)) calc(760 * var(--px));
+    filter: drop-shadow(0 calc(1 * var(--px)) calc(2 * var(--px)) rgb(0 0 0 / 0.3));
+  }
+  .cursor svg { position: absolute; display: block; overflow: visible; }
+  .arrow { left: calc(-3.5 * var(--px)); top: calc(-3.5 * var(--px)); width: calc(30.8 * var(--px)); height: calc(37.8 * var(--px)); }
+  .hand  { left: calc(-19.6 * var(--px)); top: calc(-8.4 * var(--px)); width: calc(44.8 * var(--px)); height: calc(44.8 * var(--px)); opacity: 0; }
+
+  .on .cursor { animation: flow-cursor var(--t) infinite, flow-click var(--t) infinite; }
+  .on .arrow  { animation: flow-arrow var(--t) infinite; }
+  .on .hand   { animation: flow-hand var(--t) infinite; }
+  .on .row    { animation: flow-row var(--t) infinite; }
+  .on .panel  { animation: flow-panel var(--t) infinite; }
+  .on .press  { animation: flow-press var(--t) infinite; }
+  .on .toast  { animation: flow-toast var(--t) infinite; }
+  .paused, .paused * { animation-play-state: paused !important; }
+
+  /* 0–0,8 с покой · 0,8–2 с курсор к строке · 2,4 с клик · 2,8–3,4 с панель выезжает ·
+     3,3–4,5 с курсор к «Отправить» · 4,8 с клик · 5,2 с тост · 8–8,3 с тост гаснет ·
+     8,4–9 с панель уезжает · 8,6–9,8 с курсор возвращается */
+  @keyframes flow-cursor {
+    0%, 8% { translate: calc(1180 * var(--px)) calc(760 * var(--px)); animation-timing-function: ease-in-out; }
+    20%, 33% { translate: calc(154 * var(--px)) calc(517 * var(--px)); animation-timing-function: ease-in-out; }
+    45%, 86% { translate: calc(1847 * var(--px)) calc(1042 * var(--px)); animation-timing-function: ease-in-out; }
+    98%, 100% { translate: calc(1180 * var(--px)) calc(760 * var(--px)); }
+  }
+  @keyframes flow-click {
+    0%, 24% { scale: 1; animation-timing-function: ease-out; }
+    25.5% { scale: 0.85; animation-timing-function: ease-out; }
+    27.5%, 48% { scale: 1; animation-timing-function: ease-out; }
+    49.5% { scale: 0.85; animation-timing-function: ease-out; }
+    51.5%, 100% { scale: 1; }
+  }
+  @keyframes flow-hand {
+    0%, 19.4% { opacity: 0; } 19.5%, 31% { opacity: 1; } 31.1%, 44.4% { opacity: 0; } 44.5%, 85% { opacity: 1; } 85.1%, 100% { opacity: 0; }
+  }
+  @keyframes flow-arrow {
+    0%, 19.4% { opacity: 1; } 19.5%, 31% { opacity: 0; } 31.1%, 44.4% { opacity: 1; } 44.5%, 85% { opacity: 0; } 85.1%, 100% { opacity: 1; }
+  }
+  @keyframes flow-row {
+    0%, 19% { opacity: 0; } 20.5%, 87% { opacity: 1; } 91%, 100% { opacity: 0; }
+  }
+  @keyframes flow-panel {
+    0%, 28% { translate: calc(100% + 80 * var(--px)) 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    34%, 84% { translate: 0 0; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.2); }
+    90%, 100% { translate: calc(100% + 80 * var(--px)) 0; }
+  }
+  @keyframes flow-press {
+    0%, 48% { opacity: 0; } 49.5% { opacity: 1; } 53%, 100% { opacity: 0; }
+  }
+  @keyframes flow-toast {
+    0%, 52% { opacity: 0; translate: 0 calc(16 * var(--px)); animation-timing-function: ease-out; }
+    55.5%, 80% { opacity: 1; translate: 0 0; }
+    83%, 100% { opacity: 0; translate: 0 0; }
+  }
+
+  /* Без анимации — открытая панель «Рабочая область» */
+  @media (prefers-reduced-motion: reduce) {
+    .on *, .on { animation: none !important; }
+    .row { opacity: 1; }
+    .panel { translate: 0 0; }
+    .cursor { display: none; }
+  }
+</style>

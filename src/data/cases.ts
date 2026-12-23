@@ -12,7 +12,7 @@ export interface CaseItem {
 export const cases: CaseItem[] = [
   {
     slug: "spm",
-    tags: ["B2B", "MVP", "SaaS", "Web", "2025"],
+    tags: ["B2B", "MVP", "SaaS", "Web", "2024–2025"],
     title: ["Zyfra", "Smart Plant Monitoring"],
     description: [
       "Система автоматизации управления производством: постановка задач, контроль отклонений и простоев, расчёт эффективности оборудования, управление запасами и формирование отчётности, электронный журнал смен.",

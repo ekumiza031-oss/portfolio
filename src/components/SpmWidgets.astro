@@ -1,0 +1,157 @@
+---
+// Анимированные виджеты кейса SPM. Источник — Figma:
+//   «КПЭ и загрузка — 4 шага» (406:75), цикл 4,1 с;
+//   «Смена — зацикленная демонстрация» (402:37683), 6,35 с, на сайте зациклена (последний кадр = первый).
+// Тайминги и easing — из get_motion_context, без изменений.
+// Кадры — целые виджеты (Figma отдаёт экспорт без прозрачности), маркер и полосы загрузки — живые элементы поверх.
+// Размеры внутри виджетов считаются в «пикселях макета»: --px = 1/448 (или 1/456) ширины контейнера.
+const kpiSteps = [1, 2, 3, 4];
+const shiftFrames = [7, 6, 5, 4, 3, 2, 1]; // порядок слоёв как в Figma: 01 — сверху
+---
+<div class="widgets" data-widgets>
+  <div class="kpi" aria-hidden="true">
+    {kpiSteps.map((n) => <img class={`layer step step-${n}`} src={`/img/spm/anim/kpi-${n}.webp`} width="448" height="426" alt="" loading={n === 1 ? "eager" : "lazy"} />)}
+    <span class="marker"></span>
+    <span class="bar bar-vb"></span>
+    <span class="bar bar-raw"></span>
+  </div>
+
+  <div class="shift" aria-hidden="true">
+    {shiftFrames.map((n) => <img class:list={["layer", "frame", `frame-${n}`]} src={`/img/spm/anim/shift-${n}.webp`} width="456" height="453" alt="" loading={n === 1 ? "eager" : "lazy"} />)}
+    <svg class="cursor" viewBox="0 0 22 27" fill="none">
+      <path d="M2.5 2.5V21.1L7.5 16.4L11.6 24.3L15 22.55L11.05 14.95L18.2 14.45L2.5 2.5Z" fill="white" stroke="#141518" stroke-width="1.55" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <p class="sr">Виджеты нового интерфейса: КПЭ установки с меняющимися показаниями, загрузка сырья и состав смены с выбором даты в календаре.</p>
+</div>
+
+<script>
+  // Анимация стартует, когда блок появляется на экране, и встаёт на паузу вне экрана
+  const els = document.querySelectorAll<HTMLElement>("[data-widgets]");
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      e.target.classList.toggle("paused", !e.isIntersecting);
+      if (e.isIntersecting) e.target.classList.add("on");
+    }
+  }, { threshold: 0.25 });
+  els.forEach((el) => io.observe(el));
+</script>
+
+<style>
+  .widgets {
+    position: relative;
+    aspect-ratio: 1320 / 603;
+    background: var(--color-bg-surface);
+    overflow: hidden;
+  }
+  .kpi, .shift { position: absolute; container-type: inline-size; }
+  /* Положение виджетов на панели 1320×603, как в макете */
+  .kpi   { left: calc(98 / 1320 * 100%);  top: calc(81 / 603 * 100%); width: calc(448 / 1320 * 100%); aspect-ratio: 448 / 426; }
+  .shift { left: calc(759 / 1320 * 100%); top: calc(72 / 603 * 100%); width: calc(456 / 1320 * 100%); aspect-ratio: 456 / 453; }
+  .kpi   { --px: calc(100cqw / 448); }
+  .shift { --px: calc(100cqw / 456); }
+
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* ---------- КПЭ: 4,1 с, бесконечно ---------- */
+  .marker {
+    position: absolute;
+    left: calc(143 * var(--px)); top: calc(96.49 * var(--px));
+    width: calc(25 * var(--px)); height: calc(24.92 * var(--px));
+    border-radius: 50%;
+    background-color: #34b9dd;
+    box-shadow: inset 0 0 0 calc(4 * var(--px)) #212023;
+    transform-origin: 50% 50%;
+  }
+  .bar {
+    position: absolute; top: calc(370 * var(--px));
+    height: calc(8 * var(--px));
+    border-radius: calc(3 * var(--px));
+    background: #294f5c;
+  }
+  .bar-vb  { left: calc(22 * var(--px));  width: calc(138 * var(--px)); }
+  .bar-raw { left: calc(236 * var(--px)); width: calc(68 * var(--px)); }
+  .step { opacity: 0; }
+  .step-1 { opacity: 1; }
+
+  .on .marker  { animation: kf_406_88_background-color_0 4.1s linear infinite, kf_406_88_translate_0 4.1s linear infinite; }
+  .on .bar-vb  { animation: kf_406_134_width_0 4.1s linear infinite; }
+  .on .bar-raw { animation: kf_406_144_width_0 4.1s linear infinite; }
+  .on .step-1  { animation: kf_406_454_opacity_0 4.1s linear infinite; }
+  .on .step-2  { animation: kf_406_159_opacity_0 4.1s linear infinite; }
+  .on .step-3  { animation: kf_406_172_opacity_0 4.1s linear infinite; }
+  .on .step-4  { animation: kf_406_185_opacity_0 4.1s linear infinite; }
+
+  @keyframes kf_406_88_background-color_0 { 0% { background-color: #34B9DD; } 46.293% { background-color: #34B9DD; } 46.341% { background-color: #F8A640; } 68.244% { background-color: #F8A640; } 68.293% { background-color: #34B9DD; } 100% { background-color: #34B9DD; } }
+  @keyframes kf_406_88_translate_0 {
+    0% { translate: 0 0; } 15.854% { translate: 0 0; }
+    16.92% { translate: calc(0.679 * var(--px)) calc(0.329 * var(--px)); } 17.988% { translate: calc(2.454 * var(--px)) calc(1.227 * var(--px)); }
+    19.056% { translate: calc(4.926 * var(--px)) calc(2.567 * var(--px)); } 20.122% { translate: calc(7.703 * var(--px)) calc(4.203 * var(--px)); }
+    21.19% { translate: calc(10.416 * var(--px)) calc(5.944 * var(--px)); } 22.256% { translate: calc(12.726 * var(--px)) calc(7.547 * var(--px)); }
+    23.324% { translate: calc(14.327 * var(--px)) calc(8.726 * var(--px)); } 24.39% { translate: calc(14.928 * var(--px)) calc(9.183 * var(--px)); }
+    37.805% { translate: calc(14.928 * var(--px)) calc(9.183 * var(--px)); } 38.873% { translate: calc(13.838 * var(--px)) calc(8.359 * var(--px)); }
+    39.939% { translate: calc(10.902 * var(--px)) calc(6.272 * var(--px)); } 41.005% { translate: calc(6.604 * var(--px)) calc(3.539 * var(--px)); }
+    42.073% { translate: calc(1.486 * var(--px)) calc(0.731 * var(--px)); } 43.141% { translate: calc(-3.814 * var(--px)) calc(-1.715 * var(--px)); }
+    44.207% { translate: calc(-8.566 * var(--px)) calc(-3.546 * var(--px)); } 45.273% { translate: calc(-11.99 * var(--px)) calc(-4.666 * var(--px)); }
+    46.341% { translate: calc(-13.301 * var(--px)) calc(-5.052 * var(--px)); } 59.756% { translate: calc(-13.301 * var(--px)) calc(-5.052 * var(--px)); }
+    60.824% { translate: calc(-12.331 * var(--px)) calc(-4.769 * var(--px)); } 61.89% { translate: calc(-9.791 * var(--px)) calc(-3.965 * var(--px)); }
+    62.956% { translate: calc(-6.245 * var(--px)) calc(-2.693 * var(--px)); } 64.024% { translate: calc(-2.256 * var(--px)) calc(-1.042 * var(--px)); }
+    65.093% { translate: calc(1.644 * var(--px)) calc(0.811 * var(--px)); } 66.159% { translate: calc(4.965 * var(--px)) calc(2.589 * var(--px)); }
+    67.224% { translate: calc(7.265 * var(--px)) calc(3.935 * var(--px)); } 68.293% { translate: calc(8.125 * var(--px)) calc(4.465 * var(--px)); }
+    81.707% { translate: calc(8.125 * var(--px)) calc(4.465 * var(--px)); } 82.776% { translate: calc(7.787 * var(--px)) calc(4.255 * var(--px)); }
+    83.841% { translate: calc(6.889 * var(--px)) calc(3.709 * var(--px)); } 84.91% { translate: calc(5.608 * var(--px)) calc(2.956 * var(--px)); }
+    85.976% { translate: calc(4.124 * var(--px)) calc(2.121 * var(--px)); } 87.044% { translate: calc(2.623 * var(--px)) calc(1.316 * var(--px)); }
+    88.11% { translate: calc(1.301 * var(--px)) calc(0.638 * var(--px)); } 89.178% { translate: calc(0.359 * var(--px)) calc(0.173 * var(--px)); }
+    90.244% { translate: 0 0; } 100% { translate: 0 0; }
+  }
+  @keyframes kf_406_134_width_0 { 0% { width: calc(138 * var(--px)); } 15.854% { animation-timing-function: ease-in-out; width: calc(138 * var(--px)); } 24.39% { width: calc(156.6 * var(--px)); } 37.805% { animation-timing-function: ease-in-out; width: calc(156.6 * var(--px)); } 46.341% { width: calc(114.4 * var(--px)); } 59.756% { animation-timing-function: ease-in-out; width: calc(114.4 * var(--px)); } 68.293% { width: calc(147.3 * var(--px)); } 81.707% { animation-timing-function: ease-in-out; width: calc(147.3 * var(--px)); } 90.244% { width: calc(138 * var(--px)); } 100% { width: calc(138 * var(--px)); } }
+  @keyframes kf_406_144_width_0 { 0% { width: calc(68 * var(--px)); } 15.854% { animation-timing-function: ease-in-out; width: calc(68 * var(--px)); } 24.39% { width: calc(83.3 * var(--px)); } 37.805% { animation-timing-function: ease-in-out; width: calc(83.3 * var(--px)); } 46.341% { width: calc(55.1 * var(--px)); } 59.756% { animation-timing-function: ease-in-out; width: calc(55.1 * var(--px)); } 68.293% { width: calc(75 * var(--px)); } 81.707% { animation-timing-function: ease-in-out; width: calc(75 * var(--px)); } 90.244% { width: calc(68 * var(--px)); } 100% { width: calc(68 * var(--px)); } }
+  @keyframes kf_406_454_opacity_0 { 0% { opacity: 1; } 24.341% { opacity: 1; } 24.39% { opacity: 0; } 90.195% { opacity: 0; } 90.244% { opacity: 1; } 100% { opacity: 1; } }
+  @keyframes kf_406_159_opacity_0 { 0% { opacity: 0; } 24.341% { opacity: 0; } 24.39% { opacity: 1; } 46.293% { opacity: 1; } 46.341% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes kf_406_172_opacity_0 { 0% { opacity: 0; } 46.293% { opacity: 0; } 46.341% { opacity: 1; } 68.244% { opacity: 1; } 68.293% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes kf_406_185_opacity_0 { 0% { opacity: 0; } 68.244% { opacity: 0; } 68.293% { opacity: 1; } 90.195% { opacity: 1; } 90.244% { opacity: 0; } 100% { opacity: 0; } }
+
+  /* ---------- Смена: 6,35 с, зациклено ---------- */
+  .frame { opacity: 0; }
+  .frame-1 { opacity: 1; }
+  .cursor {
+    position: absolute;
+    left: calc(405.5 * var(--px)); top: calc(229.5 * var(--px));
+    width: calc(22 * var(--px)); height: calc(27 * var(--px));
+    overflow: visible;
+    transform-origin: 11.364% 9.259%;
+  }
+  .on .frame-1 { animation: kf_405_926_opacity_0 6.35s linear infinite both; }
+  .on .frame-2 { animation: kf_405_848_opacity_0 6.35s linear infinite both; }
+  .on .frame-3 { animation: kf_405_770_opacity_0 6.35s linear infinite both; }
+  .on .frame-4 { animation: kf_405_692_opacity_0 6.35s linear infinite both; }
+  .on .frame-5 { animation: kf_405_484_opacity_0 6.35s linear infinite both; }
+  .on .frame-6 { animation: kf_405_276_opacity_0 6.35s linear infinite both; }
+  .on .frame-7 { animation: kf_405_68_opacity_0 6.35s linear infinite both; }
+  .on .cursor  { animation: kf_405_1039_scale_0 6.35s linear infinite both, kf_405_1039_translate_0 6.35s linear infinite both; }
+
+  @keyframes kf_405_68_opacity_0 { 0% { opacity: 0; } 76.362% { opacity: 0; } 76.378% { opacity: 1; } 88.976% { opacity: 1; } 88.992% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes kf_405_276_opacity_0 { 0% { opacity: 0; } 70.063% { opacity: 0; } 70.079% { opacity: 1; } 76.378% { animation-timing-function: ease-in-out; opacity: 1; } 78.74% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes kf_405_484_opacity_0 { 0% { opacity: 0; } 51.795% { opacity: 0; } 51.811% { opacity: 1; } 70.079% { animation-timing-function: ease-in-out; opacity: 1; } 71.969% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes kf_405_692_opacity_0 { 0% { opacity: 0; } 38.882% { opacity: 0; } 38.898% { opacity: 1; } 51.811% { animation-timing-function: ease-in-out; opacity: 1; } 54.803% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes kf_405_770_opacity_0 { 0% { opacity: 0; } 35.417% { opacity: 0; } 35.433% { opacity: 1; } 38.898% { animation-timing-function: ease-in-out; opacity: 1; } 41.732% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes kf_405_848_opacity_0 { 0% { opacity: 0; } 17.622% { opacity: 0; } 17.638% { opacity: 1; } 35.433% { animation-timing-function: ease-in-out; opacity: 1; } 36.535% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes kf_405_926_opacity_0 { 0% { opacity: 1; } 17.638% { animation-timing-function: ease-in-out; opacity: 1; } 20.63% { opacity: 0; } 85.984% { animation-timing-function: ease-in-out; opacity: 0; } 88.976% { opacity: 1; } 100% { opacity: 1; } }
+  /* В Figma масштаб курсора идёт через @property --scale-transform; здесь — через свойство scale с теми же значениями и easing */
+  @keyframes kf_405_1039_scale_0 { 0% { scale: 1; } 16.929% { animation-timing-function: ease-out; scale: 1; } 18.189% { animation-timing-function: ease-out; scale: 0.82; } 20% { scale: 1; } 34.724% { animation-timing-function: ease-out; scale: 1; } 35.984% { animation-timing-function: ease-out; scale: 0.82; } 37.795% { scale: 1; } 51.102% { animation-timing-function: ease-out; scale: 1; } 52.362% { animation-timing-function: ease-out; scale: 0.82; } 54.173% { scale: 1; } 75.669% { animation-timing-function: ease-out; scale: 1; } 76.929% { animation-timing-function: ease-out; scale: 0.82; } 78.74% { scale: 1; } 100% { scale: 1; } }
+  @keyframes kf_405_1039_translate_0 {
+    0% { translate: 0 0; } 6.772% { animation-timing-function: ease-in-out; translate: 0 0; }
+    16.614% { translate: calc(-43 * var(--px)) calc(-84 * var(--px)); } 25.512% { animation-timing-function: ease-in-out; translate: calc(-43 * var(--px)) calc(-84 * var(--px)); }
+    34.961% { translate: calc(-77 * var(--px)) calc(-202 * var(--px)); } 43.465% { animation-timing-function: ease-in-out; translate: calc(-77 * var(--px)) calc(-202 * var(--px)); }
+    50.551% { translate: calc(14 * var(--px)) calc(-202 * var(--px)); } 57.165% { animation-timing-function: ease-in-out; translate: calc(14 * var(--px)) calc(-202 * var(--px)); }
+    70.079% { translate: calc(-127 * var(--px)) calc(-30 * var(--px)); } 86.614% { animation-timing-function: ease-in-out; translate: calc(-127 * var(--px)) calc(-30 * var(--px)); }
+    96.378% { translate: 0 0; } 100% { translate: 0 0; }
+  }
+
+  .paused * { animation-play-state: paused !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .on .marker, .on .bar, .on .step, .on .frame, .on .cursor { animation: none; }
+  }
+</style>

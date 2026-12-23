@@ -1,0 +1,246 @@
+---
+// Панель «Конструктор экрана смены + mind map». Превью карты кликабельно:
+// при наведении за курсором идёт подсказка «Mind map», по клику — полноэкранный просмотр
+// (колесо/щипок — масштаб, перетаскивание — сдвиг, двойной клик — приблизить/вписать, Esc — закрыть).
+// Левая часть панели (конструктор) — анимация SpmConstructor поверх картинки.
+import SpmConstructor from "./SpmConstructor.astro";
+const MAP = { src: "/img/spm/mindmap.webp", w: 4096, h: 3789 };
+const zoomIcon = "M11 3.25C15.2802 3.25 18.75 6.71979 18.75 11C18.75 12.87 18.0872 14.585 16.9844 15.9238L20.5303 19.4697C20.8232 19.7626 20.8232 20.2374 20.5303 20.5303C20.2374 20.8232 19.7626 20.8232 19.4697 20.5303L15.9238 16.9844C14.585 18.0872 12.87 18.75 11 18.75C6.71979 18.75 3.25 15.2802 3.25 11C3.25 6.71979 6.71979 3.25 11 3.25ZM11 4.75C7.54822 4.75 4.75 7.54822 4.75 11C4.75 14.4518 7.54822 17.25 11 17.25C14.4518 17.25 17.25 14.4518 17.25 11C17.25 7.54822 14.4518 4.75 11 4.75ZM11 8.25C11.4142 8.25 11.75 8.58579 11.75 9V10.25H13C13.4142 10.25 13.75 10.5858 13.75 11C13.75 11.4142 13.4142 11.75 13 11.75H11.75V13C11.75 13.4142 11.4142 13.75 11 13.75C10.5858 13.75 10.25 13.4142 10.25 13V11.75H9C8.58579 11.75 8.25 11.4142 8.25 11C8.25 10.5858 8.58579 10.25 9 10.25H10.25V9C10.25 8.58579 10.5858 8.25 11 8.25Z";
+---
+<div class="mm" data-mm>
+  <img class="panel" src="/img/spm/constructor.jpg" width="1320" height="350" alt="Конструктор экрана смены: блок с кнопками изменения размера на сетке; справа — фрагмент mind map событий" loading="lazy" />
+  <SpmConstructor />
+  <button class="trigger" type="button" aria-haspopup="dialog" aria-label="Открыть mind map событий на весь экран" data-mm-open>
+    <span class="hint t-tag" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d={zoomIcon} fill="currentColor" /></svg>
+      Mind map
+    </span>
+  </button>
+
+  <dialog class="viewer" aria-label="Mind map событий" tabindex="-1" data-mm-dialog>
+    <div class="stage" data-mm-stage>
+      <img class="map" data-src={MAP.src} width={MAP.w} height={MAP.h} alt="Mind map событий ЭЖКО: экран событий по установке, экран руководителя, экран формирования смен и их функции" draggable="false" data-mm-img />
+    </div>
+    <div class="toolbar">
+      <button type="button" class="tool" aria-label="Уменьшить" data-mm-zoom="out">−</button>
+      <button type="button" class="tool scale t-caption" aria-label="Вписать в экран" data-mm-fit>100%</button>
+      <button type="button" class="tool" aria-label="Увеличить" data-mm-zoom="in">+</button>
+    </div>
+    <p class="help t-caption">Колесо или щипок — масштаб, перетаскивание — сдвиг, Esc — закрыть</p>
+    <button type="button" class="close" aria-label="Закрыть" data-mm-close>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+    </button>
+  </dialog>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-mm]")) {
+    const trigger = root.querySelector<HTMLButtonElement>("[data-mm-open]")!;
+    const dialog = root.querySelector<HTMLDialogElement>("[data-mm-dialog]")!;
+    const stage = root.querySelector<HTMLElement>("[data-mm-stage]")!;
+    const img = root.querySelector<HTMLImageElement>("[data-mm-img]")!;
+    const scaleLabel = root.querySelector<HTMLElement>("[data-mm-fit]")!;
+    const W = img.width, H = img.height;
+
+    // ---- подсказка за курсором ----
+    trigger.addEventListener("pointermove", (e) => {
+      const r = trigger.getBoundingClientRect();
+      trigger.style.setProperty("--x", `${e.clientX - r.left}px`);
+      trigger.style.setProperty("--y", `${e.clientY - r.top}px`);
+      trigger.classList.add("tracking");
+    });
+    trigger.addEventListener("pointerleave", () => trigger.classList.remove("tracking"));
+
+    // ---- просмотр: масштаб и сдвиг ----
+    let s = 1, x = 0, y = 0, fit = 1;
+    const MAX = 1.5;
+    const apply = () => {
+      img.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+      scaleLabel.textContent = `${Math.round(s * 100)}%`;
+    };
+    const clamp = () => {
+      const vw = stage.clientWidth, vh = stage.clientHeight, w = W * s, h = H * s;
+      x = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, x));
+      y = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, y));
+    };
+    const zoomAt = (next: number, cx: number, cy: number, animate = false) => {
+      next = Math.min(MAX, Math.max(fit, next));
+      x = cx - ((cx - x) * next) / s;
+      y = cy - ((cy - y) * next) / s;
+      s = next;
+      clamp();
+      img.classList.toggle("animate", animate);
+      apply();
+    };
+    const toFit = (animate = false) => {
+      fit = Math.min(stage.clientWidth / W, stage.clientHeight / H) * 0.94;
+      s = fit; x = 0; y = 0; clamp();
+      img.classList.toggle("animate", animate);
+      apply();
+    };
+    const center = () => [stage.clientWidth / 2, stage.clientHeight / 2] as const;
+
+    trigger.addEventListener("click", () => {
+      if (!img.src) img.src = img.dataset.src!;
+      dialog.showModal();
+      dialog.focus();
+      document.documentElement.classList.add("mm-lock");
+      requestAnimationFrame(() => toFit());
+    });
+    dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("mm-lock");
+      trigger.focus();
+    });
+    root.querySelector("[data-mm-close]")!.addEventListener("click", () => dialog.close());
+    root.querySelectorAll<HTMLButtonElement>("[data-mm-zoom]").forEach((b) =>
+      b.addEventListener("click", () => zoomAt(s * (b.dataset.mmZoom === "in" ? 1.4 : 1 / 1.4), ...center(), true)));
+    scaleLabel.addEventListener("click", () => toFit(true));
+    window.addEventListener("resize", () => { if (dialog.open) toFit(); });
+
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const r = stage.getBoundingClientRect();
+      zoomAt(s * Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+
+    stage.addEventListener("dblclick", (e) => {
+      const r = stage.getBoundingClientRect();
+      zoomAt(s > fit * 1.05 ? fit : Math.max(fit * 2.5, 0.6), e.clientX - r.left, e.clientY - r.top, true);
+    });
+
+    // перетаскивание и щипок
+    const pts = new Map<number, { x: number; y: number }>();
+    let pinch = 0;
+    stage.addEventListener("pointerdown", (e) => {
+      stage.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      stage.classList.add("dragging");
+      img.classList.remove("animate");
+    });
+    stage.addEventListener("pointermove", (e) => {
+      const prev = pts.get(e.pointerId);
+      if (!prev) return;
+      const cur = { x: e.clientX, y: e.clientY };
+      if (pts.size === 1) {
+        x += cur.x - prev.x; y += cur.y - prev.y; clamp(); apply();
+      }
+      pts.set(e.pointerId, cur);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        const r = stage.getBoundingClientRect();
+        if (pinch) zoomAt(s * (d / pinch), (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+        pinch = d;
+      }
+    });
+    const up = (e: PointerEvent) => {
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinch = 0;
+      if (!pts.size) stage.classList.remove("dragging");
+    };
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+
+    dialog.addEventListener("keydown", (e) => {
+      const step = 80;
+      if (e.key === "+" || e.key === "=") zoomAt(s * 1.4, ...center(), true);
+      else if (e.key === "-") zoomAt(s / 1.4, ...center(), true);
+      else if (e.key === "0") toFit(true);
+      else if (e.key === "ArrowLeft") { x += step; clamp(); apply(); }
+      else if (e.key === "ArrowRight") { x -= step; clamp(); apply(); }
+      else if (e.key === "ArrowUp") { y += step; clamp(); apply(); }
+      else if (e.key === "ArrowDown") { y -= step; clamp(); apply(); }
+    });
+  }
+</script>
+
+<style>
+  .mm { position: relative; }
+  .panel { width: 100%; height: auto; }
+
+  /* Кликабельная зона — превью карты справа (x 438…1320 из 1320) */
+  .trigger {
+    position: absolute; top: 0; bottom: 0;
+    left: calc(438 / 1320 * 100%); right: 0;
+    padding: 0; border: 0; background: transparent;
+    cursor: zoom-in;
+  }
+  .trigger::after {
+    content: ""; position: absolute; inset: 0;
+    background: rgb(0 0 0 / 0); transition: background .2s;
+  }
+  .trigger:hover::after, .trigger:focus-visible::after { background: rgb(0 0 0 / 0.08); }
+  .trigger:focus-visible { outline-offset: -2px; }
+
+  .hint {
+    position: absolute; z-index: 1;
+    left: 50%; top: 50%; translate: -50% -50%;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 10px 20px 10px 16px;
+    border-radius: var(--radius-sm);
+    background: #181818;
+    color: var(--color-text-primary);
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity .15s;
+  }
+  .hint svg { color: rgb(255 255 255 / 0.6); }
+  /* как в макете: подсказка справа-снизу от курсора */
+  .tracking .hint { left: var(--x); top: var(--y); translate: 16px 22px; }
+  .trigger:hover .hint, .trigger:focus-visible .hint { opacity: 1; }
+
+  /* ---- полноэкранный просмотр ---- */
+  :global(html.mm-lock) { overflow: hidden; }
+  .viewer {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    background: #141414;
+    color: var(--color-text-primary);
+  }
+  .viewer::backdrop { background: #141414; }
+  .viewer:focus { outline: none; }
+  .stage {
+    position: absolute; inset: 0; overflow: hidden;
+    cursor: grab; touch-action: none;
+  }
+  .stage.dragging { cursor: grabbing; }
+  .map {
+    position: absolute; left: 0; top: 0;
+    max-width: none; transform-origin: 0 0;
+    user-select: none; -webkit-user-select: none;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 0.5);
+  }
+  .map.animate { transition: transform .25s ease; }
+
+  .toolbar {
+    position: absolute; left: 50%; bottom: 24px; translate: -50% 0;
+    display: flex; gap: 2px; padding: 4px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+  }
+  .tool {
+    min-width: 40px; height: 36px; padding: 0 10px;
+    border: 0; border-radius: var(--radius-sm);
+    background: transparent; color: var(--color-text-primary);
+    font: 400 20px/1 var(--font-body); cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .tool.scale { min-width: 64px; font: 400 14px/20px var(--font-body); color: var(--color-text-secondary); }
+  .tool:hover { background: var(--color-bg-accent); color: var(--color-text-on-accent); }
+  .help {
+    position: absolute; left: 24px; bottom: 32px;
+    color: var(--color-text-muted); pointer-events: none;
+  }
+  .close {
+    position: absolute; top: 20px; right: 20px;
+    display: grid; place-items: center; width: 44px; height: 44px;
+    border: 1px solid var(--color-border-default); border-radius: 50%;
+    background: var(--color-bg-surface); color: var(--color-text-primary);
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .close:hover { background: var(--color-bg-accent); color: var(--color-text-on-accent); }
+
+  @media (max-width: 900px) { .help { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .map.animate { transition: none; } .hint { transition: none; } }
+</style>

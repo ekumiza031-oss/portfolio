@@ -61,3 +61,202 @@ collections:
             widget: list
             hint: "Каждый элемент — отдельная колонка. Абзацы внутри разделяйте пустой строкой"
             field: { name: column, label: Колонка, widget: text }
+
+      - name: home
+        label: Главная
+        file: src/data/home.json
+        format: json
+        fields:
+          - { name: title, label: Заголовок вкладки браузера, widget: string }
+          - name: cases
+            label: Карточки кейсов
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: slug, label: Якорь, widget: string, hint: "Латиницей, лучше не менять" }
+              - name: tags
+                label: Теги
+                widget: list
+                field: { name: tag, label: Тег, widget: string }
+              - { name: title, label: Заголовок, widget: text, hint: "Каждая строка — с новой строки" }
+              - { name: description, label: Описание, widget: text, hint: "Абзацы разделяйте пустой строкой" }
+              - { name: task, label: Задача (под карточкой), widget: text }
+              - name: metrics
+                label: Метрики (3 шт.)
+                widget: list
+                summary: "{{fields.value}}"
+                fields:
+                  - { name: value, label: Значение, widget: string, hint: "Например: −24%" }
+                  - { name: caption, label: Подпись, widget: text, hint: "Ровно 2 строки" }
+              - { name: preview, label: Превью, widget: image, hint: "Пропорция 872×557, лучше 1744×1114 px" }
+              - { name: href, label: Ссылка на кейс, widget: string, required: false, hint: "Пусто — кнопка «Кейс в разработке»" }
+          - name: conceptSlides
+            label: Концепты и шоты (карусель)
+            widget: list
+            summary: "{{fields.alt}}"
+            fields:
+              - { name: src, label: Картинка, widget: image, hint: "Пропорция 872×554, лучше 1744×1108 px" }
+              - { name: alt, label: Описание картинки, widget: string }
+
+  - name: cases
+    label: Кейсы
+    files:
+      - name: spm
+        label: Zyfra Smart Plant Monitoring
+        file: src/data/spm.json
+        format: json
+        fields:
+          - { name: title, label: Заголовок вкладки браузера, widget: string }
+          - { name: crumb, label: Название в хлебных крошках, widget: string }
+          - { name: tags, label: Теги, widget: list, field: { name: tag, label: Тег, widget: string } }
+          - { name: heading, label: Заголовок кейса, widget: text, hint: "Каждая строка — с новой строки" }
+          - { name: team, label: Команда, widget: string }
+          - { name: myRole, label: Моя роль (коротко), widget: string }
+          - { name: cover, label: Обложка, widget: image, hint: "Пропорция 872×557" }
+          - { name: coverAlt, label: Описание обложки, widget: string }
+          - name: headings
+            label: Заголовки разделов
+            widget: object
+            collapsed: true
+            fields:
+              - { name: context, label: Контекст, widget: string }
+              - { name: results, label: Результаты, widget: string }
+              - { name: task, label: Задача, widget: string }
+              - { name: problems, label: Проблемы, widget: string }
+              - { name: process, label: Процесс, widget: string }
+              - { name: role, label: Моя роль, widget: string }
+              - { name: hypotheses, label: Гипотезы, widget: string }
+          - { name: context, label: Контекст и бизнес-цель, widget: text, hint: "Абзацы разделяйте пустой строкой (2 колонки)" }
+          - name: results
+            label: Результаты
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: body, label: Текст, widget: text }
+          - name: metrics
+            label: Метрики (3 шт.)
+            widget: list
+            summary: "{{fields.value}}"
+            fields:
+              - { name: value, label: Значение, widget: string }
+              - { name: caption, label: Подпись, widget: text, hint: "Каждая строка — с новой строки" }
+          - name: compare1
+            label: Сравнение «до/после» № 1
+            widget: object
+            fields:
+              - { name: before, label: До, widget: image }
+              - { name: after, label: После, widget: image }
+              - { name: alt, label: Что на экране, widget: string }
+          - { name: task, label: Задача, widget: text }
+          - { name: problems, label: Ключевые проблемы, widget: list, field: { name: item, label: Проблема, widget: text } }
+          - name: process
+            label: Процесс
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Этап, widget: string }
+              - { name: items, label: Пункты, widget: list, field: { name: item, label: Пункт, widget: text } }
+          - { name: role, label: Моя роль, widget: text, hint: "Абзацы разделяйте пустой строкой (2 колонки)" }
+          - { name: hypotheses, label: Ключевые гипотезы, widget: list, field: { name: item, label: Гипотеза, widget: text } }
+          - name: compare2
+            label: Сравнение «до/после» № 2
+            widget: object
+            fields:
+              - { name: before, label: До, widget: image }
+              - { name: after, label: После, widget: image }
+              - { name: alt, label: Что на экране, widget: string }
+
+      - name: netledger
+        label: NetLedger
+        file: src/data/netledger.json
+        format: json
+        fields:
+          - { name: title, label: Заголовок вкладки браузера, widget: string }
+          - { name: crumb, label: Название в хлебных крошках, widget: string }
+          - { name: tags, label: Теги, widget: list, field: { name: tag, label: Тег, widget: string } }
+          - { name: heading, label: Заголовок кейса, widget: text, hint: "Каждая строка — с новой строки" }
+          - { name: lead, label: Подзаголовок, widget: text }
+          - { name: team, label: Команда, widget: string }
+          - { name: myRole, label: Моя роль (коротко), widget: string }
+          - { name: cover, label: Обложка, widget: image, hint: "Пропорция 872×557" }
+          - { name: coverAlt, label: Описание обложки, widget: string }
+          - name: headings
+            label: Заголовки разделов
+            widget: object
+            collapsed: true
+            fields:
+              - { name: context, label: Контекст, widget: string }
+              - { name: niche, label: Почему интересно, widget: string }
+              - { name: task, label: Задача, widget: string }
+              - { name: problems, label: Проблемы, widget: string }
+              - { name: process, label: Процесс, widget: string }
+              - { name: role, label: Моя роль, widget: string }
+              - { name: pains, label: Боль → решение, widget: string }
+              - { name: results, label: Результат, widget: string }
+              - { name: next, label: Что дальше, widget: string }
+          - { name: context, label: Контекст и бизнес-цель, widget: text, hint: "Абзацы разделяйте пустой строкой (2 колонки)" }
+          - name: niche
+            label: Почему это интересно
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: body, label: Текст, widget: text }
+          - name: facts
+            label: Факты (3 шт.)
+            widget: list
+            summary: "{{fields.value}}"
+            fields:
+              - { name: value, label: Значение, widget: string }
+              - { name: caption, label: Подпись, widget: text, hint: "Каждая строка — с новой строки" }
+          - name: shotHome
+            label: Экран 1 — главная
+            widget: object
+            fields:
+              - { name: src, label: Картинка, widget: image, hint: "2250×1266 px, webp" }
+              - { name: caption, label: Подпись, widget: string }
+          - { name: task, label: Задача, widget: text }
+          - { name: problems, label: Ключевые проблемы, widget: list, field: { name: item, label: Проблема, widget: text } }
+          - { name: problemsNote, label: Примечание под проблемами, widget: text }
+          - name: process
+            label: Процесс
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Этап, widget: string }
+              - { name: items, label: Пункты, widget: list, field: { name: item, label: Пункт, widget: text } }
+          - name: shotRack
+            label: Экран 2 — стойка
+            widget: object
+            fields:
+              - { name: src, label: Картинка, widget: image, hint: "2250×1266 px, webp" }
+              - { name: caption, label: Подпись, widget: string }
+          - { name: role, label: Моя роль, widget: text, hint: "Абзацы разделяйте пустой строкой (2 колонки)" }
+          - name: painToSolution
+            label: Боль → решение
+            widget: list
+            summary: "{{fields.solution}}"
+            fields:
+              - { name: pain, label: Боль (источник), widget: text }
+              - { name: solution, label: Решение, widget: text }
+          - name: shotDevice
+            label: Экран 3 — устройство
+            widget: object
+            fields:
+              - { name: src, label: Картинка, widget: image, hint: "2250×1266 px, webp" }
+              - { name: caption, label: Подпись, widget: string }
+          - name: results
+            label: Результат
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: body, label: Текст, widget: text }
+          - name: shotForm
+            label: Экран 4 — форма
+            widget: object
+            fields:
+              - { name: src, label: Картинка, widget: image, hint: "2250×1266 px, webp" }
+              - { name: caption, label: Подпись, widget: string }
+          - { name: next, label: Честные границы и что дальше, widget: text, hint: "Абзацы разделяйте пустой строкой (2 колонки)" }

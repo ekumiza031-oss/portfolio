@@ -3,46 +3,42 @@ import Base from "../../layouts/Base.astro";
 import TagGroup from "../../components/TagGroup.astro";
 import Icon from "../../components/Icon.astro";
 import { t } from "../../lib/typo";
-import { context, niche, facts, task, problems, problemsNote, process, role, painToSolution, results, next } from "../../data/netledger";
+import { lines } from "../../lib/content";
+import { page, context, niche, facts, task, problems, problemsNote, process, role, painToSolution, results, next } from "../../data/netledger";
 
-const tags = ["Концепт", "B2B", "SaaS", "MVP", "AI", "2026"];
-
+const tags = page.tags;
+const h = page.headings;
 // Экраны из Figma; файлы 2250 px — 2× ширины слота на десктопе
-const shots = {
-  home: { src: "/img/netledger/home.webp", caption: "Главная: состояние инфраструктуры и блок «Проблемы»" },
-  rack: { src: "/img/netledger/rack.webp", caption: "Карточка стойки: схема спереди и сзади со статусами" },
-  device: { src: "/img/netledger/device.webp", caption: "Карточка устройства: «подтверждено агентом» и место в стойке" },
-  form: { src: "/img/netledger/form.webp", caption: "Форма устройства" },
-};
+const shots = { home: page.shotHome, rack: page.shotRack, device: page.shotDevice, form: page.shotForm };
 ---
-<Base title="NetLedger — кейс — Мира Мальцева" active="projects" footerBordered>
+<Base title={page.title} active="projects" footerBordered>
   <article class="case">
     <section class="hero bleed-b">
       <div class="info">
         <nav class="crumbs t-nav" aria-label="Хлебные крошки">
-          <a href="/">Проекты</a> / <span class="accent" aria-current="page">NetLedger</span>
+          <a href="/">Проекты</a> / <span class="accent" aria-current="page">{page.crumb}</span>
         </nav>
         <TagGroup tags={tags} />
-        <h1 class="t-case-title">NetLedger</h1>
-        <p class="t-body lead">{t("Облачный учёт сетевой инфраструктуры для рынка РФ: от исследования рынка и жалоб пользователей до PRD, информационной архитектуры и экранов MVP.")}</p>
+        <h1 class="t-case-title">{lines(page.heading).map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+        <p class="t-body lead">{t(page.lead)}</p>
         <dl class="team t-body">
-          <dt>Команда</dt><dd>{t("сделано самостоятельно, без PM и аналитика, вместе с Claude")}</dd>
-          <dt>Моя роль</dt><dd>продуктовый дизайнер</dd>
+          <dt>Команда</dt><dd>{t(page.team)}</dd>
+          <dt>Моя роль</dt><dd>{page.myRole}</dd>
         </dl>
       </div>
       <div class="cover">
-        <img src="/img/preview-netledger.jpg" width="872" height="557" alt="Экраны NetLedger" />
+        <img src={page.cover} width="872" height="557" alt={page.coverAlt} />
       </div>
       <div class="gutter" aria-hidden="true"></div>
     </section>
 
     <section class="row bleed-b" aria-labelledby="s-context">
-      <h2 class="t-h3 label" id="s-context">Контекст и бизнес-цель</h2>
+      <h2 class="t-h3 label" id="s-context">{h.context}</h2>
       <div class="content cols t-body">{context.map((p) => <p>{t(p)}</p>)}</div>
     </section>
 
     <section class="row results" aria-labelledby="s-niche">
-      <h2 class="t-h3 label" id="s-niche">Почему это интересно: облачных аналогов в РФ нет</h2>
+      <h2 class="t-h3 label" id="s-niche">{h.niche}</h2>
       <div class="content">
         <ul class="result-list">
           {niche.map((r) => (
@@ -71,12 +67,12 @@ const shots = {
     </figure>
 
     <section class="row tight-b" aria-labelledby="s-task">
-      <h2 class="t-h3 label" id="s-task">Задача</h2>
+      <h2 class="t-h3 label" id="s-task">{h.task}</h2>
       <p class="content t-body">{t(task)}</p>
     </section>
 
     <section class="row tight-t bleed-b" aria-labelledby="s-problems">
-      <h2 class="t-h3 label" id="s-problems">Ключевые проблемы пользователей</h2>
+      <h2 class="t-h3 label" id="s-problems">{h.problems}</h2>
       <div class="content">
         <div class="cols t-body problems">{problems.map((p) => <p>{t(p)}</p>)}</div>
         <p class="t-body muted note">{t(problemsNote)}</p>
@@ -84,7 +80,7 @@ const shots = {
     </section>
 
     <section class="row bleed-b" aria-labelledby="s-process">
-      <h2 class="t-h3 label" id="s-process">Процесс: сначала документация, потом экраны</h2>
+      <h2 class="t-h3 label" id="s-process">{h.process}</h2>
       <div class="content cols process">
         {process.map((col) => (
           <div class="step">
@@ -103,12 +99,12 @@ const shots = {
     </figure>
 
     <section class="row tight-b" aria-labelledby="s-role">
-      <h2 class="t-h3 label" id="s-role">Моя роль</h2>
+      <h2 class="t-h3 label" id="s-role">{h.role}</h2>
       <div class="content cols t-body">{role.map((p) => <p>{t(p)}</p>)}</div>
     </section>
 
     <section class="row tight-t bleed-b" aria-labelledby="s-pains">
-      <h2 class="t-h3 label" id="s-pains">Боль → решение</h2>
+      <h2 class="t-h3 label" id="s-pains">{h.pains}</h2>
       <ul class="content pains">
         <li class="pain-head t-tag muted"><span>Боль (источник)</span><span>Решение</span></li>
         {painToSolution.map((r) => (
@@ -128,7 +124,7 @@ const shots = {
     </figure>
 
     <section class="row bleed-b" aria-labelledby="s-results">
-      <h2 class="t-h3 label" id="s-results">Результат</h2>
+      <h2 class="t-h3 label" id="s-results">{h.results}</h2>
       <ul class="content result-list">
         {results.map((r) => (
           <li>
@@ -147,7 +143,7 @@ const shots = {
     </figure>
 
     <section class="row" aria-labelledby="s-next">
-      <h2 class="t-h3 label" id="s-next">Честные границы и что дальше</h2>
+      <h2 class="t-h3 label" id="s-next">{h.next}</h2>
       <div class="content cols t-body">{next.map((p) => <p>{t(p)}</p>)}</div>
     </section>
 

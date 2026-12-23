@@ -8,6 +8,14 @@ export function paragraphs(text: string): string[] {
     .filter(Boolean);
 }
 
+/** Многострочное поле → строки (перенос строки = <br />). */
+export function lines(text: string): string[] {
+  return (text ?? "")
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+}
+
 /**
  * Заголовок с акцентами: слова в *звёздочках* выделяются цветом.
  * «Исхожу из *жизненного цикла* продукта» → [["Исхожу из ", false], ["жизненного цикла", true], [" продукта", false]]

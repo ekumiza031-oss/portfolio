@@ -7,38 +7,39 @@ import SpmWidgets from "../../components/SpmWidgets.astro";
 import MindMap from "../../components/MindMap.astro";
 import SpmFlow from "../../components/SpmFlow.astro";
 import { t } from "../../lib/typo";
+import { lines } from "../../lib/content";
 
-const tags = ["B2B", "MVP", "SaaS", "Web", "2024–2025"];
-
-import { context, results, metrics, task, problems, process, role, hypotheses } from "../../data/spm";
+import { page, context, results, metrics, task, problems, process, role, hypotheses } from "../../data/spm";
+const tags = page.tags;
+const h = page.headings;
 ---
-<Base title="Zyfra Smart Plant Monitoring — кейс — Мира Мальцева" active="projects" footerBordered>
+<Base title={page.title} active="projects" footerBordered>
   <article class="case">
     <section class="hero bleed-b">
       <div class="info">
         <nav class="crumbs t-nav" aria-label="Хлебные крошки">
-          <a href="/">Проекты</a> / <span class="accent" aria-current="page">ZSPM</span>
+          <a href="/">Проекты</a> / <span class="accent" aria-current="page">{page.crumb}</span>
         </nav>
         <TagGroup tags={tags} />
-        <h1 class="t-case-title">Zyfra<br />Smart Plant Monitoring</h1>
+        <h1 class="t-case-title">{lines(page.heading).map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
         <dl class="team t-body">
-          <dt>Команда</dt><dd>{t("менеджер продукта, продуктовый дизайнер, аналитик, разработчик, тестировщик")}</dd>
-          <dt>Моя роль</dt><dd>продуктовый дизайнер</dd>
+          <dt>Команда</dt><dd>{t(page.team)}</dd>
+          <dt>Моя роль</dt><dd>{page.myRole}</dd>
         </dl>
       </div>
       <div class="cover">
-        <img src="/img/spm/hero.jpg" width="872" height="557" alt="Экраны ZSPM после редизайна" />
+        <img src={page.cover} width="872" height="557" alt={page.coverAlt} />
       </div>
       <div class="gutter" aria-hidden="true"></div>
     </section>
 
     <section class="row bleed-b" aria-labelledby="s-context">
-      <h2 class="t-h3 label" id="s-context">Контекст и бизнес-цель</h2>
+      <h2 class="t-h3 label" id="s-context">{h.context}</h2>
       <div class="content cols t-body">{context.map((p) => <p>{t(p)}</p>)}</div>
     </section>
 
     <section class="row results" aria-labelledby="s-results">
-      <h2 class="t-h3 label" id="s-results">Метрики и результаты проекта</h2>
+      <h2 class="t-h3 label" id="s-results">{h.results}</h2>
       <div class="content">
         <ul class="result-list">
           {results.map((r) => (
@@ -60,16 +61,16 @@ import { context, results, metrics, task, problems, process, role, hypotheses } 
     </section>
 
     <div class="panel bleed-b">
-      <Compare before="/img/spm/compare-1-before.webp" after="/img/spm/compare-1-after.webp" alt="экран руководителя смены" />
+      <Compare before={page.compare1.before} after={page.compare1.after} alt={page.compare1.alt} />
     </div>
 
     <section class="row tight-b" aria-labelledby="s-task">
-      <h2 class="t-h3 label" id="s-task">Задача</h2>
+      <h2 class="t-h3 label" id="s-task">{h.task}</h2>
       <p class="content t-body">{t(task)}</p>
     </section>
 
     <section class="row tight-t bleed-b" aria-labelledby="s-problems">
-      <h2 class="t-h3 label" id="s-problems">Ключевые проблемы</h2>
+      <h2 class="t-h3 label" id="s-problems">{h.problems}</h2>
       <div class="content cols t-body problems">{problems.map((p) => <p>{t(p)}</p>)}</div>
     </section>
 
@@ -78,7 +79,7 @@ import { context, results, metrics, task, problems, process, role, hypotheses } 
     </div>
 
     <section class="row bleed-b" aria-labelledby="s-process">
-      <h2 class="t-h3 label" id="s-process">Процесс</h2>
+      <h2 class="t-h3 label" id="s-process">{h.process}</h2>
       <div class="content cols">
         {process.map((col) => (
           <div class="step">
@@ -94,12 +95,12 @@ import { context, results, metrics, task, problems, process, role, hypotheses } 
     </div>
 
     <section class="row tight-b" aria-labelledby="s-role">
-      <h2 class="t-h3 label" id="s-role">Моя роль</h2>
+      <h2 class="t-h3 label" id="s-role">{h.role}</h2>
       <div class="content cols t-body">{role.map((p) => <p>{t(p)}</p>)}</div>
     </section>
 
     <section class="row tight-t" aria-labelledby="s-hyp">
-      <h2 class="t-h3 label" id="s-hyp">Ключевые гипотезы</h2>
+      <h2 class="t-h3 label" id="s-hyp">{h.hypotheses}</h2>
       <ul class="content t-body hyp">{hypotheses.map((h) => <li>{t(h)}</li>)}</ul>
     </section>
 
@@ -108,7 +109,7 @@ import { context, results, metrics, task, problems, process, role, hypotheses } 
     </div>
 
     <section class="row results" aria-labelledby="s-results-2">
-      <h2 class="t-h3 label" id="s-results-2">Метрики и результаты проекта</h2>
+      <h2 class="t-h3 label" id="s-results-2">{h.results}</h2>
       <div class="content">
         <ul class="result-list">
           {results.map((r) => (
@@ -130,7 +131,7 @@ import { context, results, metrics, task, problems, process, role, hypotheses } 
     </section>
 
     <div class="panel bleed-b">
-      <Compare before="/img/spm/compare-2-before.webp" after="/img/spm/compare-2-after.webp" alt="управление состоянием оборудования" />
+      <Compare before={page.compare2.before} after={page.compare2.after} alt={page.compare2.alt} />
     </div>
 
     <nav class="case-nav" aria-label="Навигация по кейсам">

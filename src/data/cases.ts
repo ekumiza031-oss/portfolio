@@ -1,3 +1,7 @@
+// Карточки кейсов на главной. Тексты — в home.json, их правят через админку (/admin)
+import home from "./home.json";
+import { paragraphs, lines } from "../lib/content";
+
 export interface CaseItem {
   slug: string;
   tags: string[];
@@ -9,54 +13,16 @@ export interface CaseItem {
   href?: string; // нет ссылки — кейс в разработке
 }
 
-export const cases: CaseItem[] = [
-  {
-    slug: "spm",
-    tags: ["B2B", "MVP", "SaaS", "Web", "2024–2025"],
-    title: ["Zyfra", "Smart Plant Monitoring"],
-    description: [
-      "Система автоматизации управления производством: постановка задач, контроль отклонений и простоев, расчёт эффективности оборудования, управление запасами и формирование отчётности, электронный журнал смен.",
-    ],
-    task: "Упростить сложные бизнес-процессы и сделать работу с системой интуитивной для разных ролей",
-    metrics: [
-      { value: "MVP", caption: ["выход", "на B2B-сегмент"] },
-      { value: "−24%", caption: ["ошибок", "в сценариях"] },
-      { value: "100%", caption: ["ключевых сценариев", "сохранено"] },
-    ],
-    preview: "/img/preview-spm.jpg",
-    href: "/cases/spm",
-  },
-  {
-    slug: "netledger",
-    tags: ["B2B", "AI", "2026"],
-    title: ["NetLedger"],
-    description: [
-      "Облачная система учёта сетевой инфраструктуры для компаний, у которых от нескольких сотен до 10 000+ сетевых устройств.",
-      "В ней хранится то, что сетевые инженеры называют «источником правды» о сети: какие устройства есть, в какой стойке и на каком юните они стоят, какие у них порты и интерфейсы, какие IP-адреса и VLAN им выданы и что к чему подключено.",
-    ],
-    task: "Создать облачный учёт сети, который быстро вести, которому можно доверять и который не нужно обслуживать",
-    // концепт: метрик результата нет — показываем факты исследования
-    metrics: [
-      { value: "0", caption: ["облачных аналогов", "с данными в РФ"] },
-      { value: "7", caption: ["конкурентов", "в анализе"] },
-      { value: "60", caption: ["фич", "в MVP"] },
-    ],
-    preview: "/img/preview-netledger.jpg",
-    href: "/cases/netledger",
-  },
-  {
-    slug: "mnemo",
-    tags: ["B2B", "2025"],
-    title: ["Редактор", "мнемосхем"],
-    description: [
-      "Редактор мнемосхем служит для отображения информации, предназначенной для мнемонического представления структуры и динамики состояния системы.",
-    ],
-    task: "Проанализировала текущие сценарии, провела UX-аудит и разработала новые решения с учётом бизнес-метрик.",
-    metrics: [
-      { value: "+28%", caption: ["успешность", "выполнения задач"] },
-      { value: "−20%", caption: ["обращений", "в поддержку"] },
-      { value: "−45%", caption: ["ручных", "действий"] },
-    ],
-    preview: "/img/preview-mnemo.jpg",
-  },
-];
+export const cases: CaseItem[] = home.cases.map((c) => ({
+  slug: c.slug,
+  tags: c.tags,
+  title: lines(c.title),
+  description: paragraphs(c.description),
+  task: c.task,
+  metrics: c.metrics.map((m) => {
+    const [a = "", b = ""] = lines(m.caption);
+    return { value: m.value, caption: [a, b] as [string, string] };
+  }),
+  preview: c.preview,
+  href: c.href || undefined,
+}));

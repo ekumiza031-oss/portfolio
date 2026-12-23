@@ -1,11 +1,8 @@
 ---
 // Слайды карусели «Концепты & шоты» (фреймы 872×554 в Figma, экспорт 2×).
-// Третий слайд — копия первого, пока нет нового.
-const slides = [
-  { src: "/img/shot-1.jpg", alt: "Концепт новостного приложения NICENEWS: экран статьи" },
-  { src: "/img/shot-2.jpg", alt: "Концепт NICENEWS: подборка источников, лента и экран статьи" },
-  { src: "/img/shot-1.jpg", alt: "Концепт новостного приложения NICENEWS: экран статьи" },
-];
+// Слайды правятся через админку (/admin) → src/data/home.json
+import home from "../data/home.json";
+const slides = home.conceptSlides;
 ---
 <section class="concepts bleed-b" aria-labelledby="concepts-title" aria-roledescription="карусель">
   <div class="info">

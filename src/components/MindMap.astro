@@ -4,12 +4,20 @@
 // (колесо/щипок — масштаб, перетаскивание — сдвиг, двойной клик — приблизить/вписать, Esc — закрыть).
 // Левая часть панели (конструктор) — анимация SpmConstructor поверх картинки.
 import SpmConstructor from "./SpmConstructor.astro";
+// band — только полоса mind map на всю ширину, без конструктора (для презентации)
+const { band = false } = Astro.props as { band?: boolean };
 const MAP = { src: "/img/spm/mindmap.webp", w: 4096, h: 3789 };
 const zoomIcon = "M11 3.25C15.2802 3.25 18.75 6.71979 18.75 11C18.75 12.87 18.0872 14.585 16.9844 15.9238L20.5303 19.4697C20.8232 19.7626 20.8232 20.2374 20.5303 20.5303C20.2374 20.8232 19.7626 20.8232 19.4697 20.5303L15.9238 16.9844C14.585 18.0872 12.87 18.75 11 18.75C6.71979 18.75 3.25 15.2802 3.25 11C3.25 6.71979 6.71979 3.25 11 3.25ZM11 4.75C7.54822 4.75 4.75 7.54822 4.75 11C4.75 14.4518 7.54822 17.25 11 17.25C14.4518 17.25 17.25 14.4518 17.25 11C17.25 7.54822 14.4518 4.75 11 4.75ZM11 8.25C11.4142 8.25 11.75 8.58579 11.75 9V10.25H13C13.4142 10.25 13.75 10.5858 13.75 11C13.75 11.4142 13.4142 11.75 13 11.75H11.75V13C11.75 13.4142 11.4142 13.75 11 13.75C10.5858 13.75 10.25 13.4142 10.25 13V11.75H9C8.58579 11.75 8.25 11.4142 8.25 11C8.25 10.5858 8.58579 10.25 9 10.25H10.25V9C10.25 8.58579 10.5858 8.25 11 8.25Z";
 ---
-<div class="mm" data-mm>
-  <img class="panel" src="/img/spm/constructor.jpg" width="1320" height="350" alt="Конструктор экрана смены: блок с кнопками изменения размера на сетке; справа — фрагмент mind map событий" loading="lazy" />
-  <SpmConstructor />
+<div class:list={["mm", { band }]} data-mm>
+  {band ? (
+    <img class="panel" src="/img/spm/mindmap-band.webp" width="1248" height="166" alt="Фрагмент mind map событий" loading="lazy" />
+  ) : (
+    <>
+      <img class="panel" src="/img/spm/constructor.jpg" width="1320" height="350" alt="Конструктор экрана смены: блок с кнопками изменения размера на сетке; справа — фрагмент mind map событий" loading="lazy" />
+      <SpmConstructor />
+    </>
+  )}
   <button class="trigger" type="button" aria-haspopup="dialog" aria-label="Открыть mind map событий на весь экран" data-mm-open>
     <span class="hint t-tag" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d={zoomIcon} fill="currentColor" /></svg>
@@ -45,8 +53,9 @@ const zoomIcon = "M11 3.25C15.2802 3.25 18.75 6.71979 18.75 11C18.75 12.87 18.08
     // ---- подсказка за курсором ----
     trigger.addEventListener("pointermove", (e) => {
       const r = trigger.getBoundingClientRect();
-      trigger.style.setProperty("--x", `${e.clientX - r.left}px`);
-      trigger.style.setProperty("--y", `${e.clientY - r.top}px`);
+      const k = r.width / trigger.offsetWidth || 1; // если блок масштабирован (например, в презентации)
+      trigger.style.setProperty("--x", `${(e.clientX - r.left) / k}px`);
+      trigger.style.setProperty("--y", `${(e.clientY - r.top) / k}px`);
       trigger.classList.add("tracking");
     });
     trigger.addEventListener("pointerleave", () => trigger.classList.remove("tracking"));
@@ -171,6 +180,7 @@ const zoomIcon = "M11 3.25C15.2802 3.25 18.75 6.71979 18.75 11C18.75 12.87 18.08
   }
   .trigger:hover::after, .trigger:focus-visible::after { background: rgb(0 0 0 / 0.08); }
   .trigger:focus-visible { outline-offset: -2px; }
+  .band .trigger { left: 0; }
 
   .hint {
     position: absolute; z-index: 1;

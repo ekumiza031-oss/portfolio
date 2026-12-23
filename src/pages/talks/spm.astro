@@ -276,7 +276,8 @@ const num = (n: number) => `${String(n).padStart(2, "0")} / ${TOTAL}`;
       .s-about { display: none; grid-template-columns: 480px 1fr; grid-template-rows: auto auto; align-content: center; column-gap: 96px; padding-right: 96px; }
       .s-about.active { display: grid; }
       .about-tag { grid-column: 2; margin-bottom: 20px; }
-      .speaker { grid-column: 1; grid-row: 2; width: 480px; height: 480px; object-fit: cover; }
+      /* верх — по верху букв заголовка, низ — по базовой линии последней строки списка */
+      .speaker { grid-column: 1; grid-row: 2; align-self: start; width: 480px; height: 454px; margin-top: 7px; object-fit: cover; }
       .about-body { grid-column: 2; grid-row: 2; }
       .s-about .d-hero { margin-top: -8px; }
       .facts { display: grid; grid-template-columns: 200px 1fr; gap: 10px 24px; margin: 0; font: 400 24px/34px var(--font-body); }
